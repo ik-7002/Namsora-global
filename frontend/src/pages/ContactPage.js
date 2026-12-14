@@ -2,7 +2,7 @@
 import React, { useState } from "react";
 import "./ContactPage.css";
 
-const CONTACT_EMAIL = "your-email@example.com";
+const CONTACT_EMAIL = "namsoraglobal@gmail.com";
 // Replace this with your actual business email.
 
 function ContactPage() {
