@@ -1,26 +1,25 @@
-
 import React from "react";
-import { Link } from "react-router-dom";
+import { Link, NavLink } from "react-router-dom";
 import "./Header.css";
 
 function Header() {
   return (
     <>
       <div className="announcement">
-        CHOCOLATES • BAKING INGREDIENTS • WHOLESALE SUPPLIES
+        QUALITY CHOCOLATES · BAKING INGREDIENTS · WHOLESALE SUPPLIES
       </div>
 
       <header className="site-header">
-        <Link to="/" className="site-brand">
+        <Link to="/" className="site-brand" aria-label="Namsora Global home">
           <span>NAMSORA GLOBAL</span>
-          <small>CHOCOLATES & BAKING INGREDIENTS</small>
+          <small>CHOCOLATES &amp; BAKING INGREDIENTS</small>
         </Link>
 
-        <nav className="site-navigation">
-          <Link to="/">HOME</Link>
-          <Link to="/products">SHOP</Link>
-          <Link to="/about">ABOUT US</Link>
-          <Link to="/contact">CONTACT</Link>
+        <nav className="site-navigation" aria-label="Main navigation">
+          <NavLink to="/" end>HOME</NavLink>
+          <NavLink to="/products">SHOP</NavLink>
+          <NavLink to="/about">ABOUT US</NavLink>
+          <NavLink to="/contact">CONTACT</NavLink>
         </nav>
       </header>
     </>

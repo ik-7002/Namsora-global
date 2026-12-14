@@ -1,70 +1,77 @@
-
+.announcement {
+  min-height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 16px;
+  background: #f1eee8;
+  color: #776b60;
+  font-size: 9px;
+  letter-spacing: 2px;
+  text-align: center;
+}
 .site-header {
-  min-height: 100px;
-  padding: 20px 5%;
+  min-height: 104px;
+  padding: 22px 5%;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  background: #faf8f4;
-  border-bottom: 1px solid #e8e1d9;
+  gap: 30px;
+  background: #faf9f6;
+  border-bottom: 1px solid #e9e4dc;
 }
-
-.announcement {
-  background: #352820;
-  color: #faf8f4;
-  text-align: center;
-  padding: 12px;
-  font-size: 10px;
-  letter-spacing: 2px;
-}
-
 .site-brand {
   display: flex;
   flex-direction: column;
-  gap: 6px;
-  color: #352820;
+  gap: 7px;
+  color: #30251f;
   text-decoration: none;
 }
-
 .site-brand span {
-  font-family: Georgia, serif;
-  font-size: 23px;
-  letter-spacing: 2px;
-  font-weight: bold;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(20px, 2vw, 29px);
+  letter-spacing: 2.5px;
+  font-weight: 600;
 }
-
 .site-brand small {
-  font-size: 8px;
-  letter-spacing: 2px;
-  color: #9b7055;
+  color: #8b796b;
+  font-size: 9px;
+  letter-spacing: 2.6px;
 }
-
 .site-navigation {
   display: flex;
-  gap: 30px;
+  align-items: center;
+  gap: clamp(18px, 3vw, 42px);
 }
-
 .site-navigation a {
-  color: #49372b;
+  position: relative;
+  color: #40352d;
   text-decoration: none;
   font-size: 11px;
-  letter-spacing: 1px;
-  transition: color 0.3s;
+  letter-spacing: 1.4px;
+  transition: color .2s ease;
 }
-
-.site-navigation a:hover {
+.site-navigation a:hover,
+.site-navigation a.active {
   color: #9b7055;
 }
-
+.site-navigation a.active::after {
+  content: "";
+  position: absolute;
+  height: 1px;
+  left: 0;
+  right: 0;
+  bottom: -9px;
+  background: #9b7055;
+}
 @media (max-width: 650px) {
   .site-header {
+    min-height: auto;
+    padding: 20px 5%;
     flex-direction: column;
-    gap: 20px;
+    gap: 18px;
   }
-
-  .site-navigation {
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 15px;
-  }
+  .site-brand { align-items: center; text-align: center; }
+  .site-navigation { width: 100%; justify-content: center; flex-wrap: wrap; gap: 16px; }
+  .site-navigation a { font-size: 10px; }
 }
