@@ -1,0 +1,727 @@
+
+/* =================================
+   NAMSORA GLOBAL - ABOUT US
+   ================================= */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background: #f5f3ef;
+  color: #352820;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.website {
+  width: 100%;
+  overflow: hidden;
+  background: #f5f3ef;
+}
+
+/* =================================
+   ANNOUNCEMENT BAR
+   ================================= */
+
+.announcement {
+  width: 100%;
+  background: #352820;
+  color: #faf8f4;
+  text-align: center;
+  padding: 12px 15px;
+  font-size: 11px;
+  letter-spacing: 2px;
+  font-weight: 500;
+}
+
+/* =================================
+   HEADER
+   ================================= */
+
+.header {
+  min-height: 100px;
+  padding: 20px 5%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #faf8f4;
+  border-bottom: 1px solid #e8e1d9;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.brand {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.brand-name {
+  font-family: Georgia, serif;
+  font-size: 25px;
+  letter-spacing: 3px;
+  font-weight: bold;
+  color: #352820;
+}
+
+.brand-subtitle {
+  font-size: 8px;
+  letter-spacing: 2.5px;
+  color: #794b36;
+}
+
+.navigation {
+  display: flex;
+  align-items: center;
+  gap: 38px;
+}
+
+.navigation a {
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  color: #49372b;
+  transition: color 0.3s ease;
+  position: relative;
+}
+
+.navigation a:hover,
+.navigation a.active {
+  color: #9b7055;
+}
+
+.navigation a.active::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -8px;
+  width: 100%;
+  height: 1px;
+  background: #9b7055;
+}
+
+.header-links a {
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  border: 1px solid #352820;
+  padding: 12px 20px;
+  transition: all 0.3s ease;
+}
+
+.header-links a:hover {
+  background: #352820;
+  color: #faf8f4;
+}
+
+/* =================================
+   ABOUT PAGE
+   ================================= */
+
+.about-page {
+  width: 100%;
+}
+
+/* PAGE HEADING */
+
+.about-heading {
+  text-align: center;
+  padding: 110px 20px 90px;
+  background: #f5f3ef;
+}
+
+.eyebrow {
+  display: block;
+  color: #9b7055;
+  font-size: 10px;
+  letter-spacing: 3px;
+  font-weight: 600;
+  margin-bottom: 20px;
+}
+
+.about-heading h1 {
+  font-family: Georgia, serif;
+  font-size: clamp(48px, 6vw, 76px);
+  font-weight: 400;
+  color: #352820;
+}
+
+.heading-line {
+  width: 45px;
+  height: 1px;
+  background: #9b7055;
+  margin: 25px auto;
+}
+
+.about-heading p {
+  color: #796e65;
+  font-size: 14px;
+  line-height: 1.8;
+  letter-spacing: 0.3px;
+}
+
+/* =================================
+   INTRODUCTION
+   ================================= */
+
+.about-intro {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 60px;
+  padding: 90px 13%;
+  background: #faf8f4;
+  border-top: 1px solid #e8e1d9;
+}
+
+.intro-label {
+  padding-top: 10px;
+}
+
+.intro-label span {
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: #9b7055;
+}
+
+.intro-content {
+  max-width: 650px;
+}
+
+.intro-content h2 {
+  font-family: Georgia, serif;
+  font-size: clamp(32px, 4vw, 48px);
+  font-weight: 400;
+  line-height: 1.3;
+  margin-bottom: 15px;
+}
+
+.intro-content h2 span {
+  color: #9b7055;
+}
+
+.intro-highlight {
+  font-family: Georgia, serif;
+  font-size: 21px !important;
+  color: #794b36 !important;
+  margin-bottom: 20px !important;
+}
+
+.intro-content > p {
+  font-size: 14px;
+  color: #796e65;
+  line-height: 2;
+  margin-bottom: 20px;
+}
+
+.text-link {
+  display: inline-block;
+  margin-top: 15px;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  font-weight: bold;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #9b7055;
+  transition: color 0.3s ease;
+}
+
+.text-link span {
+  margin-left: 8px;
+}
+
+.text-link:hover {
+  color: #9b7055;
+}
+
+/* =================================
+   COMMON ABOUT SECTIONS
+   ================================= */
+
+.about-section {
+  display: grid;
+  grid-template-columns: 0.5fr 2fr 1fr;
+  gap: 40px;
+  align-items: start;
+  padding: 100px 13%;
+}
+
+.section-number {
+  font-family: Georgia, serif;
+  font-size: 25px;
+  color: #b79b83;
+}
+
+.section-content {
+  max-width: 550px;
+}
+
+.section-content h2 {
+  font-family: Georgia, serif;
+  font-size: clamp(35px, 4vw, 48px);
+  font-weight: 400;
+  margin-bottom: 25px;
+}
+
+.section-content > p {
+  font-size: 14px;
+  color: #796e65;
+  line-height: 2;
+}
+
+.section-link {
+  display: inline-block;
+  margin-top: 30px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #9b7055;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  font-weight: bold;
+}
+
+.section-link span {
+  margin-left: 10px;
+}
+
+.section-link:hover {
+  color: #9b7055;
+}
+
+/* =================================
+   WHAT WE OFFER
+   ================================= */
+
+.offer-section {
+  background: #eee5dc;
+  grid-template-columns: 0.5fr 2fr 1fr;
+}
+
+.offer-decoration {
+  min-height: 220px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background: #e4d6c9;
+  border-radius: 2px;
+}
+
+.decoration-circle {
+  width: 95px;
+  height: 95px;
+  border: 1px solid #9b7055;
+  border-radius: 50%;
+  position: relative;
+}
+
+.decoration-circle::before {
+  content: "";
+  position: absolute;
+  width: 65px;
+  height: 65px;
+  border: 1px solid #9b7055;
+  border-radius: 50%;
+  top: 14px;
+  left: 14px;
+}
+
+.decoration-text {
+  font-size: 8px;
+  letter-spacing: 2px;
+  color: #794b36;
+  margin-top: 20px;
+}
+
+/* =================================
+   WHAT WE BELIEVE
+   ================================= */
+
+.belief-section {
+  background: #faf8f4;
+  grid-template-columns: 0.5fr 2fr 1fr;
+}
+
+.belief-points {
+  margin-top: 35px;
+  border-top: 1px solid #e5ddd5;
+}
+
+.belief-point {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+  padding: 17px 0;
+  border-bottom: 1px solid #e5ddd5;
+}
+
+.belief-point span {
+  font-family: Georgia, serif;
+  font-size: 12px;
+  color: #9b7055;
+}
+
+.belief-point p {
+  font-size: 13px;
+  color: #49372b;
+}
+
+/* =================================
+   OUR PROMISE
+   ================================= */
+
+.promise-section {
+  background: #352820;
+  color: #faf8f4;
+  padding: 110px 20px;
+  text-align: center;
+}
+
+.promise-section .eyebrow {
+  color: #c4a58d;
+}
+
+.promise-section h2 {
+  font-family: Georgia, serif;
+  font-size: clamp(40px, 5vw, 58px);
+  font-weight: 400;
+}
+
+.promise-divider {
+  width: 45px;
+  height: 1px;
+  background: #c4a58d;
+  margin: 30px auto;
+}
+
+.promise-section > p {
+  max-width: 550px;
+  margin: 0 auto;
+  font-size: 14px;
+  color: #d5c8bd;
+  line-height: 2;
+}
+
+.promise-button {
+  display: inline-block;
+  margin-top: 35px;
+  padding: 16px 30px;
+  border: 1px solid #c4a58d;
+  color: #faf8f4;
+  font-size: 10px;
+  letter-spacing: 2px;
+  transition: all 0.3s ease;
+}
+
+.promise-button span {
+  margin-left: 12px;
+}
+
+.promise-button:hover {
+  background: #faf8f4;
+  color: #352820;
+}
+
+/* =================================
+   CLOSING SECTION
+   ================================= */
+
+.closing-section {
+  text-align: center;
+  padding: 110px 20px;
+  background: #eee5dc;
+}
+
+.closing-section h2 {
+  font-family: Georgia, serif;
+  font-size: clamp(36px, 5vw, 58px);
+  font-weight: 400;
+  line-height: 1.35;
+  color: #352820;
+  margin-bottom: 25px;
+}
+
+.closing-section > p {
+  color: #796e65;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.closing-link {
+  display: inline-block;
+  margin-top: 30px;
+  font-size: 10px;
+  letter-spacing: 2px;
+  font-weight: bold;
+  border-bottom: 1px solid #9b7055;
+  padding-bottom: 8px;
+}
+
+.closing-link:hover {
+  color: #9b7055;
+}
+
+/* =================================
+   FOOTER
+   ================================= */
+
+.footer {
+  background: #faf8f4;
+  border-top: 1px solid #ded5cc;
+  padding: 75px 8% 0;
+}
+
+.footer-main {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr 1.5fr;
+  gap: 55px;
+  padding-bottom: 65px;
+}
+
+.footer-logo {
+  font-family: Georgia, serif;
+  font-size: 23px;
+  letter-spacing: 2px;
+  font-weight: bold;
+}
+
+.footer-brand > p {
+  font-size: 8px;
+  letter-spacing: 2px;
+  margin-top: 10px;
+  color: #9b7055;
+}
+
+.footer-brand > span {
+  display: block;
+  font-size: 12px;
+  color: #796e65;
+  line-height: 1.8;
+  margin-top: 25px;
+}
+
+.footer-column {
+  display: flex;
+  flex-direction: column;
+  gap: 17px;
+}
+
+.footer-column h3 {
+  font-size: 11px;
+  letter-spacing: 2px;
+  margin-bottom: 8px;
+  color: #352820;
+}
+
+.footer-column a {
+  font-size: 12px;
+  color: #796e65;
+  transition: color 0.3s ease;
+}
+
+.footer-column a:hover {
+  color: #9b7055;
+}
+
+.footer-contact p {
+  font-size: 12px;
+  line-height: 1.8;
+  color: #796e65;
+}
+
+.footer-contact .footer-contact-link {
+  color: #794b36;
+  font-weight: bold;
+  letter-spacing: 1px;
+  font-size: 10px;
+}
+
+.footer-bottom {
+  border-top: 1px solid #e5ddd5;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 25px 0;
+}
+
+.footer-bottom p,
+.footer-bottom a {
+  font-size: 10px;
+  letter-spacing: 0.5px;
+  color: #796e65;
+}
+
+.footer-bottom a:hover {
+  color: #352820;
+}
+
+/* =================================
+   RESPONSIVE DESIGN
+   ================================= */
+
+@media (max-width: 850px) {
+
+  .header {
+    padding: 20px 4%;
+  }
+
+  .navigation {
+    gap: 18px;
+  }
+
+  .navigation a {
+    font-size: 9px;
+  }
+
+  .brand-name {
+    font-size: 19px;
+  }
+
+  .header-links a {
+    padding: 10px;
+    font-size: 9px;
+  }
+
+  .about-intro {
+    padding: 75px 8%;
+    gap: 35px;
+  }
+
+  .about-section {
+    padding: 80px 8%;
+    gap: 25px;
+  }
+
+  .footer {
+    padding-left: 5%;
+    padding-right: 5%;
+  }
+
+  .footer-main {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 40px;
+  }
+}
+
+@media (max-width: 550px) {
+
+  .announcement {
+    font-size: 9px;
+    letter-spacing: 1px;
+  }
+
+  .header {
+    position: relative;
+    min-height: auto;
+    flex-direction: column;
+    gap: 22px;
+    padding: 25px 15px;
+  }
+
+  .brand {
+    align-items: center;
+  }
+
+  .navigation {
+    width: 100%;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 17px;
+  }
+
+  .navigation a {
+    font-size: 9px;
+  }
+
+  .header-links {
+    display: none;
+  }
+
+  .about-heading {
+    padding: 80px 20px 65px;
+  }
+
+  .about-heading h1 {
+    font-size: 48px;
+  }
+
+  .about-intro {
+    grid-template-columns: 1fr;
+    gap: 25px;
+    padding: 65px 8%;
+  }
+
+  .intro-content h2 {
+    font-size: 35px;
+  }
+
+  .about-section {
+    grid-template-columns: 1fr;
+    padding: 65px 8%;
+    gap: 20px;
+  }
+
+  .offer-decoration {
+    min-height: 170px;
+    margin-top: 15px;
+  }
+
+  .promise-section {
+    padding: 80px 25px;
+  }
+
+  .closing-section {
+    padding: 80px 20px;
+  }
+
+  .footer {
+    padding: 55px 7% 0;
+  }
+
+  .footer-main {
+    grid-template-columns: 1fr 1fr;
+    gap: 40px 20px;
+  }
+
+  .footer-brand,
+  .footer-contact {
+    grid-column: span 2;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    gap: 15px;
+    text-align: center;
+  }
+}
+
+@media (max-width: 360px) {
+
+  .brand-name {
+    font-size: 17px;
+  }
+
+  .navigation {
+    gap: 12px;
+  }
+
+  .navigation a {
+    font-size: 8px;
+  }
+
+  .footer-main {
+    grid-template-columns: 1fr;
+  }
+
+  .footer-brand,
+  .footer-contact {
+    grid-column: span 1;
+  }
+}
