@@ -3,7 +3,6 @@ import React, { useState } from "react";
 import "./ContactPage.css";
 
 const CONTACT_EMAIL = "namsoraglobal@gmail.com";
-// Replace this with your actual business email.
 
 function ContactPage() {
   const [inquiryType, setInquiryType] = useState("General Inquiry");
@@ -59,26 +58,20 @@ ${formData.message}`
   return (
     <div className="website">
 
-      {/* Announcement Bar */}
       <div className="announcement">
         DISCOVER QUALITY. CREATE SOMETHING EXTRAORDINARY.
       </div>
 
-      {/* Header */}
-      
-      {/* Breadcrumb */}
       <div className="breadcrumb">
         <a href="/">Home</a>
         <span>›</span>
         <span>Contact</span>
       </div>
 
-      {/* Contact Introduction */}
       <main id="contact">
 
         <section className="contact-intro">
           <p className="eyebrow">WE ARE HERE TO HELP</p>
-
           <h1>CONTACT</h1>
 
           <p className="intro-text">
@@ -92,12 +85,10 @@ ${formData.message}`
           </p>
         </section>
 
-        {/* Inquiry Options */}
         <section className="inquiry-options">
 
           <div className="inquiry-card">
             <p className="eyebrow">BUSINESS ENQUIRIES</p>
-
             <h2>WHOLESALE</h2>
 
             <p>
@@ -123,7 +114,6 @@ ${formData.message}`
 
           <div className="inquiry-card">
             <p className="eyebrow">CUSTOMER SUPPORT</p>
-
             <h2>OTHER INQUIRIES</h2>
 
             <p>
@@ -148,11 +138,9 @@ ${formData.message}`
 
         </section>
 
-        {/* Contact Form */}
         <section className="form-section" id="inquiry-form">
 
           <p className="eyebrow">GET IN TOUCH</p>
-
           <h2>Send Us An Inquiry</h2>
 
           <p className="form-description">
@@ -263,15 +251,23 @@ ${formData.message}`
           </form>
         </section>
 
-        {/* Contact Information */}
         <section className="contact-details">
-          <div>
+
+          <div className="contact-details-intro">
             <p className="eyebrow">GET IN TOUCH</p>
             <h2>Let's Connect.</h2>
+
             <p>
-              For questions and assistance, reach out to
-              our team through email.
+              For questions, orders and business partnerships,
+              contact the Namsora Global team.
             </p>
+
+            <button
+              className="text-link"
+              onClick={() => selectInquiry("Wholesale Inquiry")}
+            >
+              Make a business inquiry →
+            </button>
           </div>
 
           <div className="detail-item">
@@ -282,20 +278,34 @@ ${formData.message}`
           </div>
 
           <div className="detail-item">
-            <span>BUSINESS</span>
-            <p>Wholesale & Business Partnerships</p>
-            <button
-              className="text-link"
-              onClick={() => selectInquiry("Wholesale Inquiry")}
-            >
-              Make a business inquiry →
-            </button>
+            <span>PHONE</span>
+            <a href="tel:+919667442237">
+              +91 9667442237
+            </a>
           </div>
+
+          <div className="detail-item address-detail">
+            <span>ADDRESS</span>
+
+            <p>
+              787/88, Floor Ground,<br />
+              Rishi Nagar, Shakur Basti,<br />
+              Delhi - 110034
+            </p>
+
+            <a
+              className="detail-map-link"
+              href="https://maps.google.com/?q=28.685520,77.128723"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              VIEW ON GOOGLE MAPS ↗
+            </a>
+          </div>
+
         </section>
 
       </main>
-
-      
     </div>
   );
 }
