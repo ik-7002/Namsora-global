@@ -143,55 +143,7 @@ function AboutPage() {
 
       </main>
 
-      {/* Footer */}
-      <footer className="footer">
-
-        <div className="footer-main">
-
-          <div className="footer-brand">
-            <a href="/" className="footer-logo">
-              NAMSORA GLOBAL
-            </a>
-
-            <p>CHOCOLATES & BAKING INGREDIENTS</p>
-
-            <span>
-              Bringing quality ingredients to every creation.
-            </span>
-          </div>
-
-          <div className="footer-column">
-            <h3>EXPLORE</h3>
-            <a href="/">Home</a>
-            <a href="/products">Shop</a>
-            <a href="/about">About Us</a>
-          </div>
-
-          <div className="footer-column">
-            <h3>INFORMATION</h3>
-            <a href="/contact">Contact Us</a>
-            <a href="/products">Our Products</a>
-            <a href="/contact">Wholesale Enquiries</a>
-          </div>
-
-          <div className="footer-column footer-contact">
-            <h3>LET'S CONNECT</h3>
-            <p>
-              Have a question or looking for something special?
-            </p>
-            <a href="/contact" className="footer-contact-link">
-              TALK TO US ↗
-            </a>
-          </div>
-
-        </div>
-
-        <div className="footer-bottom">
-          <p>© {new Date().getFullYear()} Namsora Global. All Rights Reserved.</p>
-          <a href="/">BACK TO TOP ↑</a>
-        </div>
-
-      </footer>
+      
 
     </div>
   );
