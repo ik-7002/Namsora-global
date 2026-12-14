@@ -1,4 +1,4 @@
-```jsx
+
 import React from "react";
 import { Link } from "react-router-dom";
 import "./Footer.css";
@@ -9,10 +9,10 @@ function Footer() {
 
       <div className="footer-content">
 
-        {/* Brand */}
+        {/* BRAND */}
         <div className="footer-brand">
 
-          <Link to="/" aria-label="Namsora Global home">
+          <Link to="/" aria-label="Namsora Global Home">
             <img
               src="/images/namsora-logo.png"
               alt="Namsora Global"
@@ -26,24 +26,28 @@ function Footer() {
 
         </div>
 
-        {/* Explore */}
-        <div>
+        {/* EXPLORE */}
+        <div className="footer-column">
+
           <h3>EXPLORE</h3>
 
           <Link to="/">Home</Link>
-          <Link to="/products">Shop</Link>
+          <Link to="/shop">Shop</Link>
           <Link to="/about">About Us</Link>
+
         </div>
 
-        {/* Information */}
-        <div>
+        {/* INFORMATION */}
+        <div className="footer-column">
+
           <h3>INFORMATION</h3>
 
           <Link to="/contact">Contact Us</Link>
           <Link to="/contact">Wholesale Enquiries</Link>
+
         </div>
 
-        {/* Contact Details */}
+        {/* CONTACT DETAILS */}
         <div className="footer-contact">
 
           <h3>LET'S CONNECT</h3>
@@ -61,8 +65,10 @@ function Footer() {
           </a>
 
           <p className="footer-address">
-            787/88, Floor Ground,<br />
-            Rishi Nagar, Shakur Basti,<br />
+            787/88, Floor Ground,
+            <br />
+            Rishi Nagar, Shakur Basti,
+            <br />
             Delhi - 110034
           </p>
 
@@ -82,7 +88,7 @@ function Footer() {
 
       </div>
 
-      {/* Copyright */}
+      {/* FOOTER BOTTOM */}
       <div className="footer-bottom">
 
         <p>
@@ -101,4 +107,3 @@ function Footer() {
 }
 
 export default Footer;
-```
