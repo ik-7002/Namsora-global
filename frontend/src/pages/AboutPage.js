@@ -5,33 +5,7 @@ import "./AboutPage.css";
 function AboutPage() {
   return (
     <div className="website">
-
-      {/* Announcement Bar */}
-      <div className="announcement">
-        CHOCOLATE • BAKING INGREDIENTS • WHOLESALE SUPPLIES
-      </div>
-
-      {/* Header */}
-      <header className="header">
-        <a href="/" className="brand">
-          <span className="brand-name">NAMSORA GLOBAL</span>
-          <span className="brand-subtitle">
-            CHOCOLATES & BAKING INGREDIENTS
-          </span>
-        </a>
-
-        <nav className="navigation">
-          <a href="/">HOME</a>
-          <a href="/products">SHOP</a>
-          <a href="/about" className="active">ABOUT US</a>
-          <a href="/contact">CONTACT</a>
-        </nav>
-
-        <div className="header-links">
-          <a href="/products" aria-label="Shop products">SHOP NOW ↗</a>
-        </div>
-      </header>
-
+      
       {/* Page Heading */}
       <main className="about-page">
 
