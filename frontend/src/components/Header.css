@@ -1,3 +1,4 @@
+
 .announcement {
   min-height: 34px;
   display: flex;
@@ -10,9 +11,10 @@
   letter-spacing: 2px;
   text-align: center;
 }
+
 .site-header {
-  min-height: 104px;
-  padding: 22px 5%;
+  min-height: 110px;
+  padding: 15px 5%;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -20,41 +22,41 @@
   background: #faf9f6;
   border-bottom: 1px solid #e9e4dc;
 }
+
 .site-brand {
   display: flex;
-  flex-direction: column;
-  gap: 7px;
-  color: #30251f;
+  align-items: center;
   text-decoration: none;
+  flex-shrink: 0;
 }
-.site-brand span {
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: clamp(20px, 2vw, 29px);
-  letter-spacing: 2.5px;
-  font-weight: 600;
+
+.site-logo {
+  width: 145px;
+  height: 95px;
+  object-fit: contain;
+  display: block;
 }
-.site-brand small {
-  color: #8b796b;
-  font-size: 9px;
-  letter-spacing: 2.6px;
-}
+
 .site-navigation {
   display: flex;
   align-items: center;
   gap: clamp(18px, 3vw, 42px);
 }
+
 .site-navigation a {
   position: relative;
   color: #40352d;
   text-decoration: none;
   font-size: 11px;
   letter-spacing: 1.4px;
-  transition: color .2s ease;
+  transition: color 0.2s ease;
 }
+
 .site-navigation a:hover,
 .site-navigation a.active {
   color: #9b7055;
 }
+
 .site-navigation a.active::after {
   content: "";
   position: absolute;
@@ -64,28 +66,27 @@
   bottom: -9px;
   background: #9b7055;
 }
+
 @media (max-width: 650px) {
   .site-header {
-    min-height: auto;
-    padding: 20px 5%;
+    padding: 15px 4%;
     flex-direction: column;
-    gap: 18px;
+    gap: 15px;
   }
-  .site-brand { align-items: center; text-align: center; }
-  .site-navigation { width: 100%; justify-content: center; flex-wrap: wrap; gap: 16px; }
-  .site-navigation a { font-size: 10px; }
-}
-/* Header Logo */
 
-.site-brand {
-  display: flex;
-  align-items: center;
-  text-decoration: none;
-}
+  .site-logo {
+    width: 120px;
+    height: 80px;
+  }
 
-.site-logo {
-  width: 145px;
-  height: 100px;
-  object-fit: contain;
-  display: block;
+  .site-navigation {
+    width: 100%;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  .site-navigation a {
+    font-size: 10px;
+  }
 }
