@@ -194,8 +194,7 @@ function HomePage() {
           </aside>
         </div>
       )}
-
-      <HeroSlideshow />
+        
 
       <main className="catalogue" id="collection">
         <aside className="catalogue-sidebar">
