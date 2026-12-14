@@ -1,4 +1,4 @@
-
+```jsx
 import React from "react";
 import { Link } from "react-router-dom";
 import "./Footer.css";
@@ -9,28 +9,43 @@ function Footer() {
 
       <div className="footer-content">
 
-        <div>
-          <h2>NAMSORA GLOBAL</h2>
-          <small>CHOCOLATES & BAKING INGREDIENTS</small>
+        {/* Brand */}
+        <div className="footer-brand">
+
+          <Link to="/" aria-label="Namsora Global home">
+            <img
+              src="/images/namsora-logo.png"
+              alt="Namsora Global"
+              className="footer-site-logo"
+            />
+          </Link>
+
           <p>
             Bringing quality ingredients to every creation.
           </p>
+
         </div>
 
+        {/* Explore */}
         <div>
           <h3>EXPLORE</h3>
+
           <Link to="/">Home</Link>
           <Link to="/products">Shop</Link>
           <Link to="/about">About Us</Link>
         </div>
 
+        {/* Information */}
         <div>
           <h3>INFORMATION</h3>
+
           <Link to="/contact">Contact Us</Link>
           <Link to="/contact">Wholesale Enquiries</Link>
         </div>
 
-        <div>
+        {/* Contact Details */}
+        <div className="footer-contact">
+
           <h3>LET'S CONNECT</h3>
 
           <p>
@@ -62,10 +77,12 @@ function Footer() {
           <Link to="/contact">
             CONTACT US ↗
           </Link>
+
         </div>
 
       </div>
 
+      {/* Copyright */}
       <div className="footer-bottom">
 
         <p>
@@ -84,3 +101,4 @@ function Footer() {
 }
 
 export default Footer;
+```
