@@ -75,3 +75,17 @@
   .site-navigation { width: 100%; justify-content: center; flex-wrap: wrap; gap: 16px; }
   .site-navigation a { font-size: 10px; }
 }
+/* Header Logo */
+
+.site-brand {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+}
+
+.site-logo {
+  width: 145px;
+  height: 100px;
+  object-fit: contain;
+  display: block;
+}
