@@ -295,60 +295,7 @@ ${formData.message}`
 
       </main>
 
-      {/* Footer */}
-      <footer className="footer">
-
-        <div className="footer-brand">
-          <a href="/" className="brand footer-logo">
-            NAMSORA GLOBAL
-            <span>CHOCOLATE & BAKING ESSENTIALS</span>
-          </a>
-          <p>
-            Bringing quality chocolate and baking essentials
-            closer to every creation.
-          </p>
-        </div>
-
-        <div className="footer-column">
-          <h3>EXPLORE</h3>
-          <a href="/">Home</a>
-          <a href="/products">Our Collection</a>
-          <a href="/about">About Us</a>
-          <a href="#contact">Contact</a>
-        </div>
-
-        <div className="footer-column">
-          <h3>SUPPORT</h3>
-          <a href="#inquiry-form">Customer Support</a>
-          <a href="#inquiry-form" onClick={() => setInquiryType("Order Inquiry")}>
-            Order Inquiries
-          </a>
-          <a href="#inquiry-form" onClick={() => setInquiryType("Wholesale Inquiry")}>
-            Wholesale
-          </a>
-          <a href={`mailto:${CONTACT_EMAIL}`}>Email Us</a>
-        </div>
-
-        <div className="footer-column">
-          <h3>FOLLOW US</h3>
-          <p>Follow Namsora Global for updates and new collections.</p>
-          {/* Replace # with your actual social media URLs */}
-          <div className="social-links">
-            <a href="https://www.instagram.com/" target="_blank" rel="noreferrer">
-              Instagram ↗
-            </a>
-            <a href="https://www.facebook.com/" target="_blank" rel="noreferrer">
-              Facebook ↗
-            </a>
-          </div>
-        </div>
-
-      </footer>
-
-      <div className="copyright">
-        © {new Date().getFullYear()} Namsora Global. All Rights Reserved.
-      </div>
-
+      
     </div>
   );
 }
