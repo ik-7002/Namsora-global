@@ -20,9 +20,14 @@ const categoryGroups = [
 ];
 
 const slides = [
-  { image: "van-houten-signature-chocolate-blocks.webp", label: "Chocolate for every creation" },
-  { image: "morde-chocolate-slab.webp", label: "Professional chocolate essentials" },
-  { image: "malas-raspberry-fruit-filling.webp", label: "Fruit fillings for bakery and desserts" },
+  { image: "/images/hero-van-houten-chocolate.webp"},
+  { image: "/images/hero-compound-chocolate.webp"},
+  { image: "/images/hero-morde-chocolate.webp"},
+  { image: "/images/hero-dark-chocolate.webp"},
+  { image: "/images/hero-morde-collection.webp"},
+  { image: "/images/hero-premium-chocolate.webp"},
+  { image: "/images/hero-chocolate-spread.webp"},
+  { image: "/images/hero-fruit-filling.webp"}
 ];
 
 function HeroSlideshow() {
