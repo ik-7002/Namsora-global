@@ -6,11 +6,6 @@ function ProductCard({ product }) {
     ? `/images/${product.image}`
     : "";
 
-  const priceText =
-    product.price !== undefined && product.price !== null
-      ? `₹${Number(product.price).toLocaleString("en-IN")}`
-      : "Price on request";
-
   return (
     <article className="product-card">
       <div className="product-image">
@@ -38,7 +33,7 @@ function ProductCard({ product }) {
         {product.description && (
           <p className="product-description">{product.description}</p>
         )}
-        <div className="product-price">{priceText}</div>
+        <div className="product-price">Price on request</div>
         <p className="product-status">{product.status || "Enquire for Availability"}</p>
         <Link
           className="product-enquire"
