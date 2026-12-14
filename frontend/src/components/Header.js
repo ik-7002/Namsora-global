@@ -1,3 +1,4 @@
+```jsx
 import React from "react";
 import { Link, NavLink } from "react-router-dom";
 import "./Header.css";
@@ -10,20 +11,46 @@ function Header() {
       </div>
 
       <header className="site-header">
-        <Link to="/" className="site-brand" aria-label="Namsora Global home">
-          <span>NAMSORA GLOBAL</span>
-          <small>CHOCOLATES &amp; BAKING INGREDIENTS</small>
+
+        {/* Logo */}
+        <Link
+          to="/"
+          className="site-brand"
+          aria-label="Namsora Global home"
+        >
+          <img
+            src="/images/namsora-logo.png"
+            alt="Namsora Global"
+            className="site-logo"
+          />
         </Link>
 
-        <nav className="site-navigation" aria-label="Main navigation">
-          <NavLink to="/" end>HOME</NavLink>
-          <NavLink to="/products">SHOP</NavLink>
-          <NavLink to="/about">ABOUT US</NavLink>
-          <NavLink to="/contact">CONTACT</NavLink>
+        {/* Navigation */}
+        <nav
+          className="site-navigation"
+          aria-label="Main navigation"
+        >
+          <NavLink to="/" end>
+            HOME
+          </NavLink>
+
+          <NavLink to="/products">
+            SHOP
+          </NavLink>
+
+          <NavLink to="/about">
+            ABOUT US
+          </NavLink>
+
+          <NavLink to="/contact">
+            CONTACT
+          </NavLink>
         </nav>
+
       </header>
     </>
   );
 }
 
 export default Header;
+```
