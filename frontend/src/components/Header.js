@@ -1,4 +1,4 @@
-```jsx
+
 import React from "react";
 import { Link, NavLink } from "react-router-dom";
 import "./Header.css";
@@ -12,11 +12,10 @@ function Header() {
 
       <header className="site-header">
 
-        {/* Logo */}
         <Link
           to="/"
           className="site-brand"
-          aria-label="Namsora Global home"
+          aria-label="Namsora Global Home"
         >
           <img
             src="/images/namsora-logo.png"
@@ -25,7 +24,6 @@ function Header() {
           />
         </Link>
 
-        {/* Navigation */}
         <nav
           className="site-navigation"
           aria-label="Main navigation"
@@ -34,7 +32,7 @@ function Header() {
             HOME
           </NavLink>
 
-          <NavLink to="/products">
+          <NavLink to="/shop">
             SHOP
           </NavLink>
 
@@ -53,4 +51,3 @@ function Header() {
 }
 
 export default Header;
-```
