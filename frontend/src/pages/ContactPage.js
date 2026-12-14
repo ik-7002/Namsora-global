@@ -65,29 +65,7 @@ ${formData.message}`
       </div>
 
       {/* Header */}
-      <header className="header">
-        <a href="/" className="brand">
-          NAMSORA GLOBAL
-          <span>CHOCOLATE & BAKING ESSENTIALS</span>
-        </a>
-
-        <nav className="navigation">
-          <a href="/">HOME</a>
-          <a href="/products">COLLECTION</a>
-          <a href="/about">ABOUT US</a>
-          <a href="#contact" className="active">CONTACT</a>
-        </nav>
-
-        <div className="header-links">
-          <a href={`mailto:${CONTACT_EMAIL}`} aria-label="Email us">
-            ✉
-          </a>
-          <a href="#contact" aria-label="Contact">
-            CONTACT
-          </a>
-        </div>
-      </header>
-
+      
       {/* Breadcrumb */}
       <div className="breadcrumb">
         <a href="/">Home</a>
