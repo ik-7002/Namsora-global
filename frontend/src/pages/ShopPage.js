@@ -4,14 +4,22 @@ import products from "../data/products";
 import ProductCard from "../components/ProductCard";
 import "./HomePage.css";
 
+// Temporarily disable FAB products.
+// Change to true when you want to display them again.
+const ENABLE_FAB_PRODUCTS = false;
+
+const availableProducts = ENABLE_FAB_PRODUCTS
+  ? products
+  : products.filter(
+      (product) =>
+        product.category !== "FAB Flavours" &&
+        product.brand !== "FAB"
+    );
+
 const categoryGroups = [
   {
     name: "Chocolate",
     children: ["Van Houten", "Morde", "Other Chocolate"],
-  },
-  {
-    name: "FAB Flavours",
-    children: ["FAB Flavours"],
   },
   {
     name: "Fruit Filling",
@@ -20,7 +28,7 @@ const categoryGroups = [
 ];
 
 function ShopPage() {
-  React.useEffect(() => { document.title = "Shop | Namsora Global"; }, []);
+  React.useEffect(() => { document.title = "Products | Namsora Global"; }, []);
   const [menuOpen, setMenuOpen] = useState(false);
   const [category, setCategory] = useState("All Products");
   const [subcategory, setSubcategory] = useState("All");
@@ -37,8 +45,9 @@ function ShopPage() {
   };
 
   const filteredProducts = useMemo(() => {
-    const query = search.trim().toLowerCase();
-    let result = products.filter((product) => {
+  const query = search.trim().toLowerCase();
+
+  let result = availableProducts.filter((product) => {
       const categoryMatch =
         category === "All Products" || product.category === category;
       const subcategoryMatch =
@@ -77,7 +86,7 @@ function ShopPage() {
           <span className="hamburger-lines" aria-hidden="true"><i /><i /><i /></span>
           <span>{menuOpen ? "CLOSE" : "MENU"}</span>
         </button>
-        <p>CHOCOLATE · FLAVOURS · FRUIT FILLINGS</p>
+        <p>CHOCOLATE · FRUIT FILLINGS</p>
         <Link to="/contact" className="strip-contact">ENQUIRIES ↗</Link>
       </div>
 
@@ -136,7 +145,7 @@ function ShopPage() {
       <main className="catalogue" id="collection">
         <aside className="catalogue-sidebar">
           <p className="eyebrow">COLLECTION</p>
-          <h2>Shop by category</h2>
+          <h2>Products by category</h2>
           <button
             type="button"
             className={`category-option ${category === "All Products" ? "active" : ""}`}
