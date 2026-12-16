@@ -137,7 +137,7 @@ function AboutPage() {
           </p>
 
           <a href="/products" className="closing-link">
-            SHOP OUR COLLECTION →
+            VIEW OUR PRODUCTS →
           </a>
         </section>
 
