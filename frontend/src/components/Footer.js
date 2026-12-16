@@ -9,9 +9,7 @@ function Footer() {
 
       <div className="footer-content">
 
-        {/* BRAND */}
         <div className="footer-brand">
-
           <Link to="/" aria-label="Namsora Global Home">
             <img
               src="/images/namsora-logo.png"
@@ -23,33 +21,24 @@ function Footer() {
           <p>
             Bringing quality ingredients to every creation.
           </p>
-
         </div>
 
-        {/* EXPLORE */}
         <div className="footer-column">
-
           <h3>EXPLORE</h3>
 
           <Link to="/">Home</Link>
-          <Link to="/shop">Shop</Link>
+          <Link to="/products">Products</Link>
           <Link to="/about">About Us</Link>
-
         </div>
 
-        {/* INFORMATION */}
         <div className="footer-column">
-
           <h3>INFORMATION</h3>
 
           <Link to="/contact">Contact Us</Link>
           <Link to="/contact">Wholesale Enquiries</Link>
-
         </div>
 
-        {/* CONTACT DETAILS */}
         <div className="footer-contact">
-
           <h3>LET'S CONNECT</h3>
 
           <p>
@@ -83,14 +72,11 @@ function Footer() {
           <Link to="/contact">
             CONTACT US ↗
           </Link>
-
         </div>
 
       </div>
 
-      {/* FOOTER BOTTOM */}
       <div className="footer-bottom">
-
         <p>
           © {new Date().getFullYear()} Namsora Global.
           All Rights Reserved.
@@ -99,7 +85,6 @@ function Footer() {
         <a href="#top">
           BACK TO TOP ↑
         </a>
-
       </div>
 
     </footer>
