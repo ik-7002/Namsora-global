@@ -1,0 +1,257 @@
+
+.side-cart-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(12, 22, 39, 0.48);
+  display: flex;
+  justify-content: flex-end;
+  animation: cartFadeIn 0.25s ease;
+}
+
+.side-cart-drawer {
+  width: 440px;
+  max-width: 100%;
+  height: 100%;
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+  box-shadow: -8px 0 35px rgba(0, 0, 0, 0.12);
+  animation: cartSlideIn 0.3s ease;
+}
+
+.side-cart-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 27px 25px;
+  border-bottom: 1px solid #eee9e1;
+}
+
+.side-cart-eyebrow {
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: #a78346;
+}
+
+.side-cart-header h2 {
+  margin: 8px 0 0;
+  font-family: Georgia, serif;
+  font-size: 25px;
+  font-weight: 400;
+  color: #10294c;
+}
+
+.side-cart-header h2 span {
+  font-family: Arial, sans-serif;
+  font-size: 15px;
+  color: #888;
+}
+
+.side-cart-close {
+  width: 38px;
+  height: 38px;
+  border: 1px solid #ddd;
+  border-radius: 50%;
+  background: white;
+  font-size: 25px;
+  cursor: pointer;
+  color: #10294c;
+}
+
+.side-cart-items {
+  flex: 1;
+  overflow-y: auto;
+  padding: 10px 22px;
+}
+
+.side-cart-item {
+  display: flex;
+  gap: 16px;
+  padding: 20px 0;
+  border-bottom: 1px solid #eee;
+}
+
+.side-cart-item img {
+  width: 105px;
+  height: 115px;
+  object-fit: contain;
+  background: #f7f5f1;
+}
+
+.side-cart-item-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.side-cart-item-info h3 {
+  font-family: Georgia, serif;
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.5;
+  color: #202a3a;
+  margin: 0 0 5px;
+}
+
+.side-cart-item-info > span {
+  color: #999;
+  font-size: 11px;
+}
+
+.side-cart-price {
+  margin: 9px 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: #a78346;
+}
+
+.side-cart-quantity {
+  display: inline-flex;
+  align-items: center;
+  height: 34px;
+  border: 1px solid #e1ded8;
+}
+
+.side-cart-quantity button {
+  width: 35px;
+  height: 100%;
+  border: none;
+  background: transparent;
+  font-size: 18px;
+  cursor: pointer;
+  color: #10294c;
+}
+
+.side-cart-quantity button:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.side-cart-quantity span {
+  min-width: 25px;
+  text-align: center;
+  font-size: 13px;
+}
+
+.side-cart-limit {
+  display: block;
+  margin-top: 5px;
+  color: #a78346;
+  font-size: 10px;
+}
+
+.side-cart-remove {
+  display: block;
+  border: none;
+  background: none;
+  padding: 9px 0 0;
+  font-size: 9px;
+  letter-spacing: 1px;
+  text-decoration: underline;
+  cursor: pointer;
+  color: #888;
+}
+
+.side-cart-footer {
+  padding: 22px 25px;
+  border-top: 1px solid #eee9e1;
+  background: #fff;
+}
+
+.side-cart-summary {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 12px;
+  color: #555;
+  font-size: 13px;
+}
+
+.side-cart-summary strong {
+  color: #10294c;
+}
+
+.side-cart-quote-note {
+  margin: 17px 0;
+  padding: 13px;
+  background: #f8f6f1;
+  color: #746c60;
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+.side-cart-view-button {
+  width: 100%;
+  padding: 15px;
+  background: #10294c;
+  color: white;
+  border: 1px solid #10294c;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  cursor: pointer;
+}
+
+.side-cart-view-button:hover {
+  background: #a78346;
+  border-color: #a78346;
+}
+
+.side-cart-continue {
+  width: 100%;
+  padding: 14px;
+  background: white;
+  border: none;
+  color: #10294c;
+  font-size: 10px;
+  letter-spacing: 1.3px;
+  cursor: pointer;
+}
+
+.side-cart-empty {
+  margin: auto;
+  padding: 30px;
+  text-align: center;
+}
+
+.empty-cart-icon {
+  font-size: 48px;
+  color: #a78346;
+}
+
+.side-cart-empty h3 {
+  font-family: Georgia, serif;
+  font-weight: 400;
+  font-size: 23px;
+}
+
+.side-cart-empty p {
+  color: #888;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.side-cart-shop-button {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 14px 24px;
+  background: #10294c;
+  color: white;
+  text-decoration: none;
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+
+@keyframes cartSlideIn {
+  from { transform: translateX(100%); }
+  to { transform: translateX(0); }
+}
+
+@keyframes cartFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@media (max-width: 480px) {
+  .side-cart-drawer {
+    width: 100%;
+  }
+}
