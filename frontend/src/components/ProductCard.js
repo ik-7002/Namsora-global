@@ -1,47 +1,53 @@
 
 import React from "react";
 import { Link } from "react-router-dom";
-import { useCart, MAX_QUANTITY } from "../context/CartContext";
+import {
+  useCart,
+  MAX_QUANTITY
+} from "../context/CartContext";
 
 import "./ProductCard.css";
 
 function ProductCard({ product }) {
   const {
-    cart,
+    cartItems,
     addToCart,
+    increaseQuantity,
     decreaseQuantity
   } = useCart();
 
-  // Get current product quantity
-  const cartItems = Object.entries(cart || {})
-  .map(([productId, quantity]) => ({
-    productId,
-    quantity: Number(quantity) || 0
-  }))
-  .filter(item => item.quantity > 0);
+  // Get current product quantity from cart
+  const cartItem = cartItems.find(
+    (item) => item.id === product.id
+  );
 
-  // Product image path
+  const quantity = cartItem ? cartItem.quantity : 0;
+
+  // Product image
   const imagePath = product.image
-    ? `/images/${product.image}`
-    : "";
+    ? product.image.startsWith("http") ||
+      product.image.startsWith("/")
+      ? product.image
+      : `/images/${product.image}`
+    : "/images/product-placeholder.png";
 
-  // Add product to cart
+  // Add product
   const handleAddToCart = () => {
-    if (quantity < MAX_QUANTITY) {
-      addToCart(product);
+    if (quantity === 0) {
+      addToCart(product, 1);
     }
   };
 
   // Increase quantity
   const handleIncrease = () => {
     if (quantity < MAX_QUANTITY) {
-      addToCart(product.id);
+      increaseQuantity(product.id);
     }
   };
 
   // Decrease quantity
   const handleDecrease = () => {
-    if (quantity > 0) {
+    if (quantity > 1) {
       decreaseQuantity(product.id);
     }
   };
@@ -49,35 +55,26 @@ function ProductCard({ product }) {
   return (
     <article className="product-card">
 
-      {/* Product Image */}
       <div className="product-image">
 
-        {imagePath ? (
-          <img
-            src={imagePath}
-            alt={product.name}
-            loading="lazy"
-            onError={(event) => {
-              event.currentTarget.style.display = "none";
-              event.currentTarget.parentElement.classList.add(
-                "image-missing"
-              );
-            }}
-          />
-        ) : null}
-
-        <span className="image-fallback" aria-hidden="true">
-          {product.brand || "Namsora"}
-        </span>
+        <img
+          src={imagePath}
+          alt={product.name || "Product"}
+          loading="lazy"
+          onError={(event) => {
+            event.currentTarget.onerror = null;
+            event.currentTarget.src =
+              "/images/product-placeholder.png";
+          }}
+        />
 
       </div>
 
-      {/* Product Information */}
       <div className="product-info">
 
         <p className="product-category">
           {product.brand ? `${product.brand} · ` : ""}
-          {product.subcategory}
+          {product.subcategory || product.category || ""}
         </p>
 
         <h3>{product.name}</h3>
@@ -88,17 +85,16 @@ function ProductCard({ product }) {
           </p>
         )}
 
-        {/* Product Price */}
         <div className="product-price">
           Price on request
         </div>
 
-        {/* Product Availability */}
         <p className="product-status">
           {product.status || "Enquire for Availability"}
         </p>
 
-        {/* Add to Cart / Quantity Controls */}
+        {/* Add to cart / Quantity controls */}
+
         {quantity === 0 ? (
 
           <button
@@ -116,7 +112,8 @@ function ProductCard({ product }) {
             <button
               type="button"
               onClick={handleDecrease}
-              aria-label={`Decrease ${product.name} quantity`}
+              disabled={quantity <= 1}
+              aria-label="Decrease quantity"
             >
               −
             </button>
@@ -127,7 +124,7 @@ function ProductCard({ product }) {
               type="button"
               onClick={handleIncrease}
               disabled={quantity >= MAX_QUANTITY}
-              aria-label={`Increase ${product.name} quantity`}
+              aria-label="Increase quantity"
             >
               +
             </button>
@@ -136,20 +133,17 @@ function ProductCard({ product }) {
 
         )}
 
-        {/* Maximum Quantity Warning */}
         {quantity >= MAX_QUANTITY && (
           <p className="quantity-limit-message">
             Maximum 50 units allowed.
           </p>
         )}
 
-        {/* Enquiry Link */}
         <Link
           className="product-enquire"
           to={`/contact?product=${encodeURIComponent(product.name)}`}
         >
-          ENQUIRE ABOUT THIS PRODUCT
-          <span aria-hidden="true"> ↗</span>
+          ENQUIRE ABOUT THIS PRODUCT ↗
         </Link>
 
       </div>
