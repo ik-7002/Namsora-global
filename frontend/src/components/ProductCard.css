@@ -1,0 +1,62 @@
+
+.add-to-cart-button {
+  display: block;
+  width: 100%;
+  margin-top: 18px;
+  padding: 13px 15px;
+  background: #10294c;
+  color: #fff;
+  border: 1px solid #10294c;
+  font-size: 11px;
+  letter-spacing: 1.3px;
+  transition: all 0.25s ease;
+}
+
+.add-to-cart-button:hover {
+  background: #b58a43;
+  border-color: #b58a43;
+}
+
+.product-quantity-control {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 44px;
+  margin-top: 18px;
+  border: 1px solid #d8cbb8;
+  background: #fff;
+}
+
+.product-quantity-control button {
+  flex: 1;
+  height: 100%;
+  border: none;
+  background: transparent;
+  color: #10294c;
+  font-size: 22px;
+  transition: background 0.2s ease;
+}
+
+.product-quantity-control button:hover:not(:disabled) {
+  background: #f3eee7;
+}
+
+.product-quantity-control button:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.product-quantity-control span {
+  min-width: 45px;
+  text-align: center;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.quantity-limit-message {
+  color: #a16d35;
+  font-size: 11px;
+  text-align: center;
+  margin: 7px 0;
+}
