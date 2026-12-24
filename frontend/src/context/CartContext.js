@@ -7,150 +7,148 @@ import React, {
   useState
 } from "react";
 
-import products from "../data/products";
-
 const CartContext = createContext(null);
 
 export const MAX_QUANTITY = 50;
 const STORAGE_KEY = "namsora-shopping-cart";
 
-// FAB products remain disabled.
-const availableProducts = products.filter(
-  (product) =>
-    product.category !== "FAB Flavours" &&
-    product.brand !== "FAB"
-);
-
-const productIds = new Set(
-  availableProducts.map((product) => product.id)
-);
-
-// Load previously saved cart.
-function loadCart() {
-  try {
-    const savedCart = JSON.parse(
-      localStorage.getItem(STORAGE_KEY) || "{}"
-    );
-
-    const validCart = {};
-
-    Object.entries(savedCart).forEach(([id, quantity]) => {
-      if (
-        productIds.has(id) &&
-        Number.isInteger(quantity) &&
-        quantity > 0
-      ) {
-        validCart[id] = Math.min(quantity, MAX_QUANTITY);
-      }
-    });
-
-    return validCart;
-  } catch {
-    return {};
-  }
-}
-
 export function CartProvider({ children }) {
-  const [cart, setCart] = useState(loadCart);
+  const [cartItems, setCartItems] = useState(() => {
+    try {
+      const savedCart = localStorage.getItem(STORAGE_KEY);
+      return savedCart ? JSON.parse(savedCart) : [];
+    } catch {
+      return [];
+    }
+  });
 
-  // Save cart whenever it changes.
+  const [isCartOpen, setIsCartOpen] = useState(false);
+
+  // Save cart whenever it changes
   useEffect(() => {
-    localStorage.setItem(
-      STORAGE_KEY,
-      JSON.stringify(cart)
-    );
-  }, [cart]);
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(cartItems));
+  }, [cartItems]);
 
-  // Add one unit of a product.
-  const addToCart = (productId) => {
-    if (!productIds.has(productId)) return;
+  // Add product
+  const addToCart = (product, quantity = 1) => {
+    setCartItems((previousItems) => {
+      const existing = previousItems.find(
+        (item) => item.id === product.id
+      );
 
-    setCart((previousCart) => {
-      const currentQuantity = previousCart[productId] || 0;
-
-      if (currentQuantity >= MAX_QUANTITY) {
-        return previousCart;
+      if (existing) {
+        return previousItems.map((item) =>
+          item.id === product.id
+            ? {
+                ...item,
+                quantity: Math.min(
+                  MAX_QUANTITY,
+                  item.quantity + quantity
+                )
+              }
+            : item
+        );
       }
 
-      return {
-        ...previousCart,
-        [productId]: currentQuantity + 1
-      };
+      return [
+        ...previousItems,
+        {
+          ...product,
+          quantity: Math.min(MAX_QUANTITY, Math.max(1, quantity))
+        }
+      ];
     });
+
+    setIsCartOpen(true);
   };
 
-  // Decrease quantity.
-  const decreaseQuantity = (productId) => {
-    setCart((previousCart) => {
-      const currentQuantity = previousCart[productId] || 0;
-
-      if (currentQuantity <= 1) {
-        const updatedCart = { ...previousCart };
-        delete updatedCart[productId];
-        return updatedCart;
-      }
-
-      return {
-        ...previousCart,
-        [productId]: currentQuantity - 1
-      };
-    });
-  };
-
-  // Set a specific quantity between 1 and 50.
+  // Update quantity
   const updateQuantity = (productId, quantity) => {
-    if (!productIds.has(productId)) return;
-
-    const safeQuantity = Math.max(
-      1,
-      Math.min(MAX_QUANTITY, Math.floor(Number(quantity) || 1))
+    const newQuantity = Math.min(
+      MAX_QUANTITY,
+      Math.max(1, Number(quantity) || 1)
     );
 
-    setCart((previousCart) => ({
-      ...previousCart,
-      [productId]: safeQuantity
-    }));
+    setCartItems((previousItems) =>
+      previousItems.map((item) =>
+        item.id === productId
+          ? { ...item, quantity: newQuantity }
+          : item
+      )
+    );
   };
 
-  // Remove a product completely.
+  // Increase quantity
+  const increaseQuantity = (productId) => {
+    setCartItems((previousItems) =>
+      previousItems.map((item) =>
+        item.id === productId
+          ? {
+              ...item,
+              quantity: Math.min(
+                MAX_QUANTITY,
+                item.quantity + 1
+              )
+            }
+          : item
+      )
+    );
+  };
+
+  // Decrease quantity
+  const decreaseQuantity = (productId) => {
+    setCartItems((previousItems) =>
+      previousItems.map((item) =>
+        item.id === productId
+          ? {
+              ...item,
+              quantity: Math.max(1, item.quantity - 1)
+            }
+          : item
+      )
+    );
+  };
+
+  // Remove product
   const removeFromCart = (productId) => {
-    setCart((previousCart) => {
-      const updatedCart = { ...previousCart };
-      delete updatedCart[productId];
-      return updatedCart;
-    });
-  };
-
-  // Empty the entire cart.
-  const clearCart = () => {
-    setCart({});
-  };
-
-  const cartItems = useMemo(() => {
-    return availableProducts
-      .filter((product) => cart[product.id] > 0)
-      .map((product) => ({
-        ...product,
-        quantity: cart[product.id]
-      }));
-  }, [cart]);
-
-  const totalQuantity = useMemo(() => {
-    return Object.values(cart).reduce(
-      (total, quantity) => total + quantity,
-      0
+    setCartItems((previousItems) =>
+      previousItems.filter((item) => item.id !== productId)
     );
-  }, [cart]);
+  };
+
+  // Clear cart
+  const clearCart = () => {
+    setCartItems([]);
+  };
+
+  // Cart calculations
+  const totalQuantity = useMemo(
+    () =>
+      cartItems.reduce(
+        (total, item) => total + item.quantity,
+        0
+      ),
+    [cartItems]
+  );
+
+  const totalProducts = cartItems.length;
+
+  const openCart = () => setIsCartOpen(true);
+  const closeCart = () => setIsCartOpen(false);
 
   const value = {
-    cart,
     cartItems,
     totalQuantity,
+    totalProducts,
+    isCartOpen,
     addToCart,
-    decreaseQuantity,
     updateQuantity,
+    increaseQuantity,
+    decreaseQuantity,
     removeFromCart,
-    clearCart
+    clearCart,
+    openCart,
+    closeCart
   };
 
   return (
@@ -164,9 +162,7 @@ export function useCart() {
   const context = useContext(CartContext);
 
   if (!context) {
-    throw new Error(
-      "useCart must be used inside CartProvider"
-    );
+    throw new Error("useCart must be used inside CartProvider");
   }
 
   return context;
