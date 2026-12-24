@@ -28,7 +28,7 @@ function ProductCard({ product }) {
   // Add product to cart
   const handleAddToCart = () => {
     if (quantity < MAX_QUANTITY) {
-      addToCart(product.id);
+      addToCart(product);
     }
   };
 
