@@ -5,7 +5,7 @@ import { useCart } from "../context/CartContext";
 import "./Header.css";
 
 function Header() {
-  const { totalQuantity } = useCart();
+  const { totalQuantity, openCart } = useCart();
 
   return (
     <>
@@ -18,7 +18,7 @@ function Header() {
         <Link
           to="/"
           className="site-brand"
-          aria-label="Namsora Global Home"
+          aria-label="Namsora Global home"
         >
           <img
             src="/images/namsora-logo.png"
@@ -27,10 +27,8 @@ function Header() {
           />
         </Link>
 
-        <nav
-          className="site-navigation"
-          aria-label="Main navigation"
-        >
+        <nav className="site-navigation" aria-label="Main navigation">
+
           <NavLink to="/" end>HOME</NavLink>
 
           <NavLink to="/products">PRODUCTS</NavLink>
@@ -39,12 +37,16 @@ function Header() {
 
           <NavLink to="/contact">CONTACT</NavLink>
 
-          <NavLink to="/cart" className="cart-nav-link">
+          <button
+            className="cart-nav-link"
+            onClick={openCart}
+            aria-label={`Open shopping cart, ${totalQuantity} items`}
+          >
             CART
             <span className="cart-count">
               {totalQuantity}
             </span>
-          </NavLink>
+          </button>
 
         </nav>
       </header>
