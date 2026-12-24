@@ -9,12 +9,13 @@ import {
 
 import Header from "./components/Header";
 import Footer from "./components/Footer";
+import SideCart from "./components/SideCart";
 
 import HomePage from "./pages/HomePage";
 import ShopPage from "./pages/ShopPage";
-import CartPage from "./pages/CartPage";
 import AboutPage from "./pages/AboutPage";
 import ContactPage from "./pages/ContactPage";
+import CartPage from "./pages/CartPage";
 
 import { CartProvider } from "./context/CartContext";
 
@@ -24,9 +25,12 @@ function App() {
   return (
     <BrowserRouter>
       <CartProvider>
+
         <div className="app-container">
 
           <Header />
+
+          <SideCart />
 
           <main className="main-content">
             <Routes>
@@ -34,6 +38,7 @@ function App() {
               <Route path="/" element={<HomePage />} />
 
               <Route path="/shop" element={<ShopPage />} />
+
               <Route path="/products" element={<ShopPage />} />
 
               <Route path="/cart" element={<CartPage />} />
@@ -53,6 +58,7 @@ function App() {
           <Footer />
 
         </div>
+
       </CartProvider>
     </BrowserRouter>
   );
