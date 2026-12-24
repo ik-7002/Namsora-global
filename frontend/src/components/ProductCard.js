@@ -13,7 +13,12 @@ function ProductCard({ product }) {
   } = useCart();
 
   // Get current product quantity
-  const quantity = cart[product.id] || 0;
+  const cartItems = Object.entries(cart || {})
+  .map(([productId, quantity]) => ({
+    productId,
+    quantity: Number(quantity) || 0
+  }))
+  .filter(item => item.quantity > 0);
 
   // Product image path
   const imagePath = product.image
