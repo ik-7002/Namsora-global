@@ -4,7 +4,7 @@ import {
   BrowserRouter,
   Routes,
   Route,
-  Navigate,
+  Navigate
 } from "react-router-dom";
 
 import Header from "./components/Header";
@@ -12,37 +12,48 @@ import Footer from "./components/Footer";
 
 import HomePage from "./pages/HomePage";
 import ShopPage from "./pages/ShopPage";
+import CartPage from "./pages/CartPage";
 import AboutPage from "./pages/AboutPage";
 import ContactPage from "./pages/ContactPage";
+
+import { CartProvider } from "./context/CartContext";
 
 import "./App.css";
 
 function App() {
   return (
     <BrowserRouter>
-      <div className="app-container">
-        <Header />
+      <CartProvider>
+        <div className="app-container">
 
-        <main className="main-content">
-          <Routes>
-            <Route path="/" element={<HomePage />} />
+          <Header />
 
-            <Route path="/shop" element={<ShopPage />} />
-            <Route path="/products" element={<ShopPage />} />
+          <main className="main-content">
+            <Routes>
 
-            <Route path="/about" element={<AboutPage />} />
+              <Route path="/" element={<HomePage />} />
 
-            <Route path="/contact" element={<ContactPage />} />
+              <Route path="/shop" element={<ShopPage />} />
+              <Route path="/products" element={<ShopPage />} />
 
-            <Route
-              path="*"
-              element={<Navigate to="/" replace />}
-            />
-          </Routes>
-        </main>
+              <Route path="/cart" element={<CartPage />} />
 
-        <Footer />
-      </div>
+              <Route path="/about" element={<AboutPage />} />
+
+              <Route path="/contact" element={<ContactPage />} />
+
+              <Route
+                path="*"
+                element={<Navigate to="/" replace />}
+              />
+
+            </Routes>
+          </main>
+
+          <Footer />
+
+        </div>
+      </CartProvider>
     </BrowserRouter>
   );
 }
