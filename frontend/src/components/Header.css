@@ -117,3 +117,52 @@
   align-items: center;
   gap: 8px;
 }
+
+.site-brand {
+  display: flex;
+  align-items: center;
+}
+
+.site-logo {
+  display: block;
+  width: 120px;
+  height: 85px;
+  object-fit: contain;
+}
+
+.cart-nav-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: inherit;
+  letter-spacing: inherit;
+  color: inherit;
+}
+
+.cart-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  border-radius: 50%;
+  background: #b58a43;
+  color: white;
+  font-size: 10px;
+}
+
+.cart-nav-link:hover {
+  color: #b58a43;
+}
+
+@media (max-width: 600px) {
+  .site-logo {
+    width: 90px;
+    height: 65px;
+  }
+}
