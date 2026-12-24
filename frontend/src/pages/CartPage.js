@@ -1,10 +1,7 @@
 
 import React from "react";
 import { Link } from "react-router-dom";
-import {
-  useCart,
-  MAX_QUANTITY
-} from "../context/CartContext";
+import { useCart, MAX_QUANTITY } from "../context/CartContext";
 
 import "./CartPage.css";
 
@@ -20,7 +17,9 @@ function CartPage() {
   } = useCart();
 
   const getImage = (item) => {
-    if (!item.image) return "/images/product-placeholder.png";
+    if (!item.image || typeof item.image !== "string") {
+      return "/images/product-placeholder.png";
+    }
 
     return item.image.startsWith("http") ||
       item.image.startsWith("/")
@@ -29,12 +28,14 @@ function CartPage() {
   };
 
   const createQuote = () => {
+    if (!cartItems.length) return;
+
     const productDetails = cartItems
       .map(
-        (item) =>
-          `${item.name} | Quantity: ${item.quantity}`
+        (item, index) =>
+          `${index + 1}. ${item.name}\nQuantity: ${item.quantity}\nBrand: ${item.brand || "Namsora Global"}`
       )
-      .join("\n");
+      .join("\n\n");
 
     const subject = encodeURIComponent(
       "Product Quotation Request - Namsora Global"
@@ -50,7 +51,7 @@ ${productDetails}
 Total product types: ${totalProducts}
 Total units: ${totalQuantity}
 
-Please share the prices and availability.
+Please share the prices, availability and delivery details.
 
 Thank you.`
     );
@@ -64,7 +65,9 @@ Thank you.`
 
       <section className="cart-page-heading">
         <span>YOUR SELECTION</span>
+
         <h1>Shopping Cart</h1>
+
         <p>
           Review your selected products and quantities.
         </p>
@@ -84,7 +87,10 @@ Thank you.`
             ingredients for your business.
           </p>
 
-          <Link to="/products" className="cart-primary-button">
+          <Link
+            to="/products"
+            className="cart-primary-button"
+          >
             EXPLORE PRODUCTS
           </Link>
 
@@ -97,14 +103,17 @@ Thank you.`
           <section className="cart-products-section">
 
             <div className="cart-section-heading">
+
               <h2>Selected Products</h2>
 
               <button
+                type="button"
                 className="cart-clear-button"
                 onClick={clearCart}
               >
                 CLEAR CART
               </button>
+
             </div>
 
             <div className="cart-table-heading">
@@ -115,12 +124,16 @@ Thank you.`
 
             {cartItems.map((item) => (
 
-              <article className="cart-product" key={item.id}>
+              <article
+                className="cart-product"
+                key={item.id}
+              >
 
                 <img
                   src={getImage(item)}
-                  alt={item.name}
+                  alt={item.name || "Product"}
                   onError={(event) => {
+                    event.currentTarget.onerror = null;
                     event.currentTarget.src =
                       "/images/product-placeholder.png";
                   }}
@@ -145,7 +158,10 @@ Thank you.`
                 <div className="cart-page-quantity">
 
                   <button
-                    onClick={() => decreaseQuantity(item.id)}
+                    type="button"
+                    onClick={() =>
+                      decreaseQuantity(item.id)
+                    }
                     disabled={item.quantity <= 1}
                     aria-label="Decrease quantity"
                   >
@@ -155,8 +171,13 @@ Thank you.`
                   <span>{item.quantity}</span>
 
                   <button
-                    onClick={() => increaseQuantity(item.id)}
-                    disabled={item.quantity >= MAX_QUANTITY}
+                    type="button"
+                    onClick={() =>
+                      increaseQuantity(item.id)
+                    }
+                    disabled={
+                      item.quantity >= MAX_QUANTITY
+                    }
                     aria-label="Increase quantity"
                   >
                     +
@@ -165,8 +186,11 @@ Thank you.`
                 </div>
 
                 <button
+                  type="button"
                   className="cart-product-remove"
-                  onClick={() => removeFromCart(item.id)}
+                  onClick={() =>
+                    removeFromCart(item.id)
+                  }
                   aria-label={`Remove ${item.name}`}
                 >
                   REMOVE
@@ -177,9 +201,11 @@ Thank you.`
             ))}
 
             <div className="cart-continue-section">
+
               <Link to="/products">
                 ← CONTINUE SHOPPING
               </Link>
+
             </div>
 
           </section>
@@ -210,6 +236,7 @@ Thank you.`
             </div>
 
             <div className="cart-summary-note">
+
               <strong>Quotation information</strong>
 
               <p>
@@ -217,9 +244,11 @@ Thank you.`
                 confirmed by our sales team after receiving
                 your enquiry.
               </p>
+
             </div>
 
             <button
+              type="button"
               className="cart-checkout-button"
               onClick={createQuote}
             >
