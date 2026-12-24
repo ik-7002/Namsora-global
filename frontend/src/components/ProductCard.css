@@ -60,3 +60,25 @@
   text-align: center;
   margin: 7px 0;
 }
+
+.add-to-cart-button {
+  width: 100%;
+  padding: 14px;
+  margin-top: 15px;
+  background: #10294c;
+  color: #fff;
+  border: 1px solid #10294c;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.add-to-cart-button:hover {
+  background: #a78346;
+  border-color: #a78346;
+}
+
+.add-to-cart-button:active {
+  transform: scale(0.98);
+}
