@@ -1,7 +1,5 @@
 // Product catalogue for Namsora Global.
-// Add or edit products here. Image paths are relative to public/images.
-// FAB product photos were not included as individual image files in the supplied frontend ZIP;
-// upload each photo to public/images/fab-flavours using the filename shown below.
+// Prices are in INR. Variant prices are maintained per selectable option.
 
 const products = [
   {
@@ -11,8 +9,28 @@ const products = [
     "subcategory": "Van Houten",
     "brand": "Van Houten",
     "image": "van-houten-signature-chocolate-blocks.webp",
-    "price": 966,
-    "description": "Professional chocolate blocks for baking, moulding and desserts."
+    "description": "Professional chocolate blocks for baking, moulding and desserts.",
+    "variants": [
+      {
+        "label": "Dark Chocolate 55% · 1 kg",
+        "regularPrice": 1669,
+        "salePrice": 1395
+      },
+      {
+        "label": "White Couverture · 1 kg",
+        "regularPrice": 1228,
+        "salePrice": 1150
+      },
+      {
+        "label": "Dark Chocolate 46.5% · 1 kg",
+        "regularPrice": 1032,
+        "salePrice": 960
+      },
+      {
+        "label": "Milk Chocolate · 1 kg",
+        "salePrice": 1100
+      }
+    ]
   },
   {
     "id": "vh-compound-assorted",
@@ -21,8 +39,18 @@ const products = [
     "subcategory": "Van Houten",
     "brand": "Van Houten",
     "image": "van-houten-compound-dark-milk-white.webp",
-    "price": 169,
-    "description": "Classic compound chocolate in dark, milk and white varieties."
+    "description": "Classic compound chocolate in dark, milk and white varieties.",
+    "variants": [
+      {
+        "label": "Dark"
+      },
+      {
+        "label": "Milk"
+      },
+      {
+        "label": "White"
+      }
+    ]
   },
   {
     "id": "vh-signature-dark-1kg",
@@ -41,8 +69,10 @@ const products = [
     "subcategory": "Van Houten",
     "brand": "Van Houten",
     "image": "van-houten-semi-sweet-dark-compound.webp",
-    "price": 520,
-    "description": "Semi-sweet dark compound for bakery and dessert applications."
+    "price": 470,
+    "description": "Semi-sweet dark compound for bakery and dessert applications.",
+    "regularPrice": 528,
+    "salePrice": 470
   },
   {
     "id": "morde-slab-500g",
@@ -52,7 +82,21 @@ const products = [
     "brand": "Morde",
     "image": "morde-chocolate-slab.webp",
     "price": 408,
-    "description": "Morde chocolate slabs in dark, milk and white varieties."
+    "description": "Morde chocolate slabs in dark, milk and white varieties.",
+    "variants": [
+      {
+        "label": "Dark",
+        "salePrice": 408
+      },
+      {
+        "label": "Milk",
+        "salePrice": 480
+      },
+      {
+        "label": "White",
+        "salePrice": 588
+      }
+    ]
   },
   {
     "id": "morde-compound-bars",
@@ -61,8 +105,18 @@ const products = [
     "subcategory": "Morde",
     "brand": "Morde",
     "image": "morde-compound-bar-varieties.webp",
-    "price": 199,
-    "description": "Compound chocolate bars for baking and confectionery."
+    "description": "Compound chocolate bars for baking and confectionery.",
+    "variants": [
+      {
+        "label": "Milk"
+      },
+      {
+        "label": "Dark"
+      },
+      {
+        "label": "White"
+      }
+    ]
   },
   {
     "id": "morde-flavoured-compound",
@@ -71,8 +125,45 @@ const products = [
     "subcategory": "Morde",
     "brand": "Morde",
     "image": "morde-flavoured-compound.webp",
-    "price": 258,
-    "description": "Flavoured compound chocolate for creative dessert recipes."
+    "price": 235,
+    "description": "Flavoured compound chocolate for creative dessert recipes.",
+    "variants": [
+      {
+        "label": "Pista",
+        "regularPrice": 258,
+        "salePrice": 235
+      },
+      {
+        "label": "Mango",
+        "regularPrice": 258,
+        "salePrice": 235
+      },
+      {
+        "label": "Strawberry",
+        "regularPrice": 258,
+        "salePrice": 235
+      },
+      {
+        "label": "Orange",
+        "regularPrice": 258,
+        "salePrice": 235
+      },
+      {
+        "label": "Pineapple",
+        "regularPrice": 258,
+        "salePrice": 235
+      },
+      {
+        "label": "Rose",
+        "regularPrice": 258,
+        "salePrice": 235
+      },
+      {
+        "label": "Kulfi",
+        "regularPrice": 258,
+        "salePrice": 235
+      }
+    ]
   },
   {
     "id": "nutella-spread",
@@ -91,8 +182,70 @@ const products = [
     "subcategory": "Fruit Crush",
     "brand": "Mala's",
     "image": "malas-fruit-crush-syrup.webp",
-    "price": 85,
-    "description": "Fruit crush syrup for beverages and dessert preparations."
+    "price": 75,
+    "description": "Fruit crush syrup for beverages and dessert preparations.",
+    "variants": [
+      {
+        "label": "Blackcurrant · 250 ml",
+        "regularPrice": 85,
+        "salePrice": 75
+      },
+      {
+        "label": "Pineapple · 250 ml",
+        "regularPrice": 100,
+        "salePrice": 90
+      },
+      {
+        "label": "Mango · 250 ml",
+        "regularPrice": 93,
+        "salePrice": 85
+      },
+      {
+        "label": "Strawberry · 250 ml",
+        "regularPrice": 93,
+        "salePrice": 85
+      },
+      {
+        "label": "Blueberry · 250 ml",
+        "regularPrice": 117,
+        "salePrice": 110
+      },
+      {
+        "label": "Orange · 250 ml",
+        "regularPrice": 85,
+        "salePrice": 75
+      },
+      {
+        "label": "Rasmalai · 250 ml",
+        "regularPrice": 94,
+        "salePrice": 85
+      },
+      {
+        "label": "Butterscotch · 250 ml",
+        "regularPrice": 85,
+        "salePrice": 75
+      },
+      {
+        "label": "Mango · 750 ml",
+        "regularPrice": 185,
+        "salePrice": 170
+      },
+      {
+        "label": "Blackcurrant · 750 ml",
+        "regularPrice": 185,
+        "salePrice": 170
+      },
+      {
+        "label": "Strawberry · 750 ml",
+        "regularPrice": 185,
+        "salePrice": 170
+      },
+      {
+        "label": "Blueberry · 750 ml",
+        "regularPrice": 325,
+        "salePrice": 295
+      }
+    ]
   },
   {
     "id": "fruit-raspberry",
@@ -101,8 +254,10 @@ const products = [
     "subcategory": "Mala's Fruit Filling",
     "brand": "Mala's",
     "image": "malas-raspberry-fruit-filling.webp",
-    "price": 650,
-    "description": "Raspberry fruit filling for cakes, pastries and desserts."
+    "price": 610,
+    "description": "Raspberry fruit filling for cakes, pastries and desserts.",
+    "regularPrice": 650,
+    "salePrice": 610
   },
   {
     "id": "fruit-cherry",
@@ -111,8 +266,10 @@ const products = [
     "subcategory": "Mala's Fruit Filling",
     "brand": "Mala's",
     "image": "malas-cherry-fruit-filling.webp",
-    "price": 500,
-    "description": "Cherry fruit filling for cakes, pastries and desserts."
+    "price": 450,
+    "description": "Cherry fruit filling for cakes, pastries and desserts.",
+    "regularPrice": 500,
+    "salePrice": 450
   },
   {
     "id": "fruit-mango",
@@ -121,8 +278,10 @@ const products = [
     "subcategory": "Mala's Fruit Filling",
     "brand": "Mala's",
     "image": "malas-mango-fruit-filling.webp",
-    "price": 425,
-    "description": "Mango fruit filling for cakes, pastries and desserts."
+    "price": 360,
+    "description": "Mango fruit filling for cakes, pastries and desserts.",
+    "regularPrice": 400,
+    "salePrice": 360
   },
   {
     "id": "fruit-strawberry",
@@ -131,8 +290,10 @@ const products = [
     "subcategory": "Mala's Fruit Filling",
     "brand": "Mala's",
     "image": "malas-strawberry-fruit-filling.webp",
-    "price": 425,
-    "description": "Strawberry fruit filling for cakes, pastries and desserts."
+    "price": 360,
+    "description": "Strawberry fruit filling for cakes, pastries and desserts.",
+    "regularPrice": 400,
+    "salePrice": 360
   },
   {
     "id": "fruit-blueberry",
@@ -141,8 +302,10 @@ const products = [
     "subcategory": "Mala's Fruit Filling",
     "brand": "Mala's",
     "image": "malas-blueberry-fruit-filling.webp",
-    "price": 500,
-    "description": "Blueberry fruit filling for cakes, pastries and desserts."
+    "price": 450,
+    "description": "Blueberry fruit filling for cakes, pastries and desserts.",
+    "regularPrice": 500,
+    "salePrice": 450
   },
   {
     "id": "fruit-orange",
@@ -151,8 +314,10 @@ const products = [
     "subcategory": "Mala's Fruit Filling",
     "brand": "Mala's",
     "image": "malas-orange-fruit-filling.webp",
-    "price": 425,
-    "description": "Orange fruit filling for cakes, pastries and desserts."
+    "price": 360,
+    "description": "Orange fruit filling for cakes, pastries and desserts.",
+    "regularPrice": 400,
+    "salePrice": 360
   },
   {
     "id": "fruit-pineapple",
@@ -161,8 +326,10 @@ const products = [
     "subcategory": "Mala's Fruit Filling",
     "brand": "Mala's",
     "image": "malas-pineapple-fruit-filling.webp",
-    "price": 400,
-    "description": "Pineapple fruit filling for cakes, pastries and desserts."
+    "price": 330,
+    "description": "Pineapple fruit filling for cakes, pastries and desserts.",
+    "regularPrice": 370,
+    "salePrice": 330
   },
   {
     "id": "fab-001",
