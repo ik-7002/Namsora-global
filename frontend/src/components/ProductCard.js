@@ -33,14 +33,16 @@ function ProductCard({ product }) {
   const selectedVariant = variants[selectedIndex] || null;
 
   // Give every variant its own cart ID
-  const cartId = selectedVariant
-    ? `${product.id}::${selectedVariant.label}`
-    : String(product.id);
+  const cartId = String(
+    selectedVariant
+      ? `${product.id}::${selectedVariant.label}`
+      : product.id
+  );
 
   // Find the correct variant in cart
   const cartItem = useMemo(() => {
     return cartItems.find(
-      (item) => String(item.id) === cartId
+      (item) => String(item.cartKey ?? item.id) === cartId
     );
   }, [cartItems, cartId]);
 
@@ -88,7 +90,6 @@ function ProductCard({ product }) {
 
       // Important: unique ID for each variant
       id: cartId,
-
       cartKey: cartId,
 
       name: product.name,
