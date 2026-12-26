@@ -11,25 +11,10 @@ const products = [
     "image": "van-houten-signature-chocolate-blocks.webp",
     "description": "Professional chocolate blocks for baking, moulding and desserts.",
     "variants": [
-      {
-        "label": "Dark Chocolate 55% · 1 kg",
-        "regularPrice": 1669,
-        "salePrice": 1395
-      },
-      {
-        "label": "White Couverture · 1 kg",
-        "regularPrice": 1228,
-        "salePrice": 1150
-      },
-      {
-        "label": "Dark Chocolate 46.5% · 1 kg",
-        "regularPrice": 1032,
-        "salePrice": 960
-      },
-      {
-        "label": "Milk Chocolate · 1 kg",
-        "salePrice": 1100
-      }
+      { "label": "Dark Chocolate 55% · 1 kg", "regularPrice": 1669, "salePrice": 1395 },
+      { "label": "White Couverture · 1 kg", "regularPrice": 1228, "salePrice": 1150 },
+      { "label": "Dark Chocolate 46.5% · 1 kg", "regularPrice": 1032, "salePrice": 960 },
+      { "label": "Milk Chocolate · 1 kg", "salePrice": 1100 }
     ]
   },
   {
@@ -41,15 +26,9 @@ const products = [
     "image": "van-houten-compound-dark-milk-white.webp",
     "description": "Classic compound chocolate in dark, milk and white varieties.",
     "variants": [
-      {
-        "label": "Dark"
-      },
-      {
-        "label": "Milk"
-      },
-      {
-        "label": "White"
-      }
+      { "label": "Dark", "regularPrice": 210, "salePrice": 150 },
+      { "label": "Milk", "regularPrice": 205, "salePrice": 165 },
+      { "label": "White", "regularPrice": 246, "salePrice": 170 }
     ]
   },
   {
@@ -59,7 +38,9 @@ const products = [
     "subcategory": "Van Houten",
     "brand": "Van Houten",
     "image": "van-houten-signature-dark-compound-1kg.webp",
-    "price": 449,
+    "regularPrice": 490,
+    "salePrice": 390,
+    "price": 390,
     "description": "Dark compound chocolate for professional baking."
   },
   {
@@ -81,21 +62,11 @@ const products = [
     "subcategory": "Morde",
     "brand": "Morde",
     "image": "morde-chocolate-slab.webp",
-    "price": 408,
     "description": "Morde chocolate slabs in dark, milk and white varieties.",
     "variants": [
-      {
-        "label": "Dark",
-        "salePrice": 408
-      },
-      {
-        "label": "Milk",
-        "salePrice": 480
-      },
-      {
-        "label": "White",
-        "salePrice": 588
-      }
+      { "label": "Dark", "regularPrice": 408, "salePrice": 350 },
+      { "label": "Milk", "regularPrice": 480, "salePrice": 410 },
+      { "label": "White", "regularPrice": 588, "salePrice": 500 }
     ]
   },
   {
@@ -107,15 +78,9 @@ const products = [
     "image": "morde-compound-bar-varieties.webp",
     "description": "Compound chocolate bars for baking and confectionery.",
     "variants": [
-      {
-        "label": "Milk"
-      },
-      {
-        "label": "Dark"
-      },
-      {
-        "label": "White"
-      }
+      { "label": "Milk", "regularPrice": 218, "salePrice": 180 },
+      { "label": "Dark", "regularPrice": 199, "salePrice": 165 },
+      { "label": "White", "regularPrice": 232, "salePrice": 190 }
     ]
   },
   {
@@ -172,8 +137,12 @@ const products = [
     "subcategory": "Other Chocolate",
     "brand": "Nutella",
     "image": "nutella-hazelnut-cocoa-spread.webp",
-    "price": 239,
-    "description": "Hazelnut and cocoa spread for desserts and bakery use."
+    "description": "Hazelnut and cocoa spread for desserts and bakery use.",
+    "variants": [
+      { "label": "350 g", "regularPrice": 399, "salePrice": 367.08 },
+      { "label": "180 g", "regularPrice": 255, "salePrice": 202.05 },
+      { "label": "750 g", "regularPrice": 879, "salePrice": 747.15 }
+    ]
   },
   {
     "id": "malas-fruit-crush",
