@@ -643,3 +643,9 @@
     padding: 23px 18px;
   }
 }
+
+.cart-selected-variant { color:#76613e; font-size:13px; margin:5px 0; }
+.cart-line-price { display:flex; align-items:baseline; gap:9px; margin-top:9px; flex-wrap:wrap; }
+.cart-line-price del { color:#92908b; font-size:13px; }
+.cart-line-price strong { color:#172b45; font-size:16px; }
+.cart-line-price small { color:#85817a; font-size:11px; }

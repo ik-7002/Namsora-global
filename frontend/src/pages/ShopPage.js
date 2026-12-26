@@ -62,9 +62,9 @@ function ShopPage() {
     });
 
     if (sort === "low") {
-      result = [...result].sort((a, b) => (a.price ?? Infinity) - (b.price ?? Infinity));
+      result = [...result].sort((a, b) => (a.salePrice ?? a.price ?? a.variants?.[0]?.salePrice ?? Infinity) - (b.salePrice ?? b.price ?? b.variants?.[0]?.salePrice ?? Infinity));
     } else if (sort === "high") {
-      result = [...result].sort((a, b) => (b.price ?? -Infinity) - (a.price ?? -Infinity));
+      result = [...result].sort((a, b) => (b.salePrice ?? b.price ?? b.variants?.[0]?.salePrice ?? -Infinity) - (a.salePrice ?? a.price ?? a.variants?.[0]?.salePrice ?? -Infinity));
     }
     return result;
   }, [category, subcategory, search, sort]);

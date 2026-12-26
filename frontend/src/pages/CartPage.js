@@ -33,7 +33,7 @@ function CartPage() {
     const productDetails = cartItems
       .map(
         (item, index) =>
-          `${index + 1}. ${item.name}\nQuantity: ${item.quantity}\nBrand: ${item.brand || "Namsora Global"}`
+          `${index + 1}. ${item.name}${item.selectedVariant ? ` — ${item.selectedVariant}` : ""}\nQuantity: ${item.quantity}\nUnit price: ${item.salePrice != null ? `₹${item.salePrice}` : "Price on request"}\nBrand: ${item.brand || "Namsora Global"}`
       )
       .join("\n\n");
 
@@ -126,7 +126,7 @@ Thank you.`
 
               <article
                 className="cart-product"
-                key={item.id}
+                key={item.cartKey || item.id}
               >
 
                 <img
@@ -147,11 +147,15 @@ Thank you.`
 
                   <h3>{item.name}</h3>
 
-                  {item.description && (
-                    <p>{item.description}</p>
-                  )}
+                  {item.selectedVariant && <p className="cart-selected-variant">Selected: {item.selectedVariant}</p>}
 
-                  <strong>Price on request</strong>
+                  {item.description && <p>{item.description}</p>}
+
+                  <div className="cart-line-price">
+                    {item.regularPrice != null && item.salePrice != null && item.regularPrice > item.salePrice && <del>₹{Number(item.regularPrice).toLocaleString("en-IN")}</del>}
+                    <strong>{item.salePrice != null ? `₹${Number(item.salePrice).toLocaleString("en-IN")}` : "Price on request"}</strong>
+                    <small>per unit</small>
+                  </div>
 
                 </div>
 
@@ -160,7 +164,7 @@ Thank you.`
                   <button
                     type="button"
                     onClick={() =>
-                      decreaseQuantity(item.id)
+                      decreaseQuantity(item.cartKey || item.id)
                     }
                     disabled={item.quantity <= 1}
                     aria-label="Decrease quantity"
@@ -173,7 +177,7 @@ Thank you.`
                   <button
                     type="button"
                     onClick={() =>
-                      increaseQuantity(item.id)
+                      increaseQuantity(item.cartKey || item.id)
                     }
                     disabled={
                       item.quantity >= MAX_QUANTITY
@@ -189,7 +193,7 @@ Thank you.`
                   type="button"
                   className="cart-product-remove"
                   onClick={() =>
-                    removeFromCart(item.id)
+                    removeFromCart(item.cartKey || item.id)
                   }
                   aria-label={`Remove ${item.name}`}
                 >
@@ -232,7 +236,7 @@ Thank you.`
 
             <div className="cart-summary-total">
               <span>Order Value</span>
-              <strong>Price on request</strong>
+              <strong>{cartItems.every((item) => item.salePrice != null) ? `₹${cartItems.reduce((sum, item) => sum + item.salePrice * item.quantity, 0).toLocaleString("en-IN")}` : "Quotation required"}</strong>
             </div>
 
             <div className="cart-summary-note">
