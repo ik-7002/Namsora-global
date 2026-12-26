@@ -255,3 +255,8 @@
     width: 100%;
   }
 }
+
+.side-cart-selected-variant { display:block; color:#8a6c3e; margin:4px 0; font-size:12px; }
+.side-cart-price { display:flex; align-items:baseline; gap:8px; flex-wrap:wrap; }
+.side-cart-price del { color:#96918a; font-size:12px; }
+.side-cart-price strong { color:#172b45; font-size:14px; }

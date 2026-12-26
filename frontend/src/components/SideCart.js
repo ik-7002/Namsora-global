@@ -141,7 +141,7 @@ function SideCart() {
 
                 <div
                   className="side-cart-item"
-                  key={item.id}
+                  key={item.cartKey || item.id}
                 >
 
                   <img
@@ -162,8 +162,10 @@ function SideCart() {
                       <span>{item.brand}</span>
                     )}
 
+                    {item.selectedVariant && <small className="side-cart-selected-variant">{item.selectedVariant}</small>}
                     <p className="side-cart-price">
-                      Price on request
+                      {item.regularPrice != null && item.salePrice != null && item.regularPrice > item.salePrice && <del>₹{Number(item.regularPrice).toLocaleString("en-IN")}</del>}
+                      <strong>{item.salePrice != null ? `₹${Number(item.salePrice).toLocaleString("en-IN")}` : "Price on request"}</strong>
                     </p>
 
                     {/* Quantity */}
@@ -173,7 +175,7 @@ function SideCart() {
                       <button
                         type="button"
                         onClick={() =>
-                          decreaseQuantity(item.id)
+                          decreaseQuantity(item.cartKey || item.id)
                         }
                         disabled={item.quantity <= 1}
                         aria-label="Decrease quantity"
@@ -186,7 +188,7 @@ function SideCart() {
                       <button
                         type="button"
                         onClick={() =>
-                          increaseQuantity(item.id)
+                          increaseQuantity(item.cartKey || item.id)
                         }
                         disabled={
                           item.quantity >= MAX_QUANTITY
@@ -208,7 +210,7 @@ function SideCart() {
                       type="button"
                       className="side-cart-remove"
                       onClick={() =>
-                        removeFromCart(item.id)
+                        removeFromCart(item.cartKey || item.id)
                       }
                     >
                       REMOVE
@@ -237,8 +239,7 @@ function SideCart() {
               </div>
 
               <div className="side-cart-quote-note">
-                All product prices are available on request.
-                Our team will assist you with a quotation.
+                Your selected options and quantities will be included in your quotation request.
               </div>
 
               <button
