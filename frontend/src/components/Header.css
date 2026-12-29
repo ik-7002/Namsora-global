@@ -1,4 +1,6 @@
 
+/* ANNOUNCEMENT BAR */
+
 .announcement {
   min-height: 34px;
   display: flex;
@@ -7,10 +9,15 @@
   padding: 8px 16px;
   background: #f1eee8;
   color: #776b60;
+  font-family: inherit;
   font-size: 9px;
+  font-weight: 400;
   letter-spacing: 2px;
   text-align: center;
 }
+
+
+/* MAIN HEADER */
 
 .site-header {
   min-height: 110px;
@@ -21,7 +28,11 @@
   gap: 30px;
   background: #faf9f6;
   border-bottom: 1px solid #e9e4dc;
+  box-sizing: border-box;
 }
+
+
+/* LOGO */
 
 .site-brand {
   display: flex;
@@ -31,29 +42,49 @@
 }
 
 .site-logo {
-  width: 145px;
-  height: 95px;
+  width: 120px;
+  height: 85px;
   object-fit: contain;
   display: block;
 }
 
+
+/* NAVIGATION */
+
 .site-navigation {
   display: flex;
   align-items: center;
-  gap: clamp(18px, 3vw, 42px);
+  justify-content: flex-end;
+  gap: clamp(22px, 3vw, 42px);
 }
 
-.site-navigation a {
+/* Apply identical typography to every navigation item */
+
+.site-navigation a,
+.site-navigation .cart-nav-link {
   position: relative;
+  display: inline-flex;
+  align-items: center;
+
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+
   color: #40352d;
   text-decoration: none;
-  font-size: 11px;
-  letter-spacing: 1.4px;
+
   transition: color 0.2s ease;
 }
 
+
+/* HOVER AND ACTIVE STATES */
+
 .site-navigation a:hover,
-.site-navigation a.active {
+.site-navigation a.active,
+.site-navigation .cart-nav-link:hover {
   color: #9b7055;
 }
 
@@ -67,7 +98,45 @@
   background: #9b7055;
 }
 
+
+/* CART BUTTON */
+
+.site-navigation .cart-nav-link {
+  gap: 9px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+
+/* CART COUNT */
+
+.cart-count {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+
+  min-width: 23px;
+  height: 23px;
+  padding: 0 5px;
+
+  border-radius: 50%;
+  background: #b58a43;
+  color: #fff;
+
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0;
+  line-height: 1;
+}
+
+
+/* TABLET AND MOBILE */
+
 @media (max-width: 650px) {
+
   .site-header {
     padding: 15px 4%;
     flex-direction: column;
@@ -75,94 +144,42 @@
   }
 
   .site-logo {
-    width: 120px;
-    height: 80px;
+    width: 100px;
+    height: 70px;
   }
 
   .site-navigation {
     width: 100%;
     justify-content: center;
     flex-wrap: wrap;
-    gap: 16px;
+    gap: 16px 22px;
   }
 
-  .site-navigation a {
+  .site-navigation a,
+  .site-navigation .cart-nav-link {
+    font-size: 11px;
+    letter-spacing: 1.2px;
+  }
+
+  .cart-count {
+    min-width: 20px;
+    height: 20px;
     font-size: 10px;
   }
 }
 
-/* Shopping cart navigation */
 
-.site-navigation .cart-nav-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-}
+/* SMALL MOBILE SCREENS */
 
-.cart-count {
-  display: inline-flex;
-  justify-content: center;
-  align-items: center;
-  min-width: 21px;
-  height: 21px;
-  padding: 0 5px;
-  border-radius: 50%;
-  background: #b58a43;
-  color: #fff;
-  font-size: 10px;
-  font-weight: 600;
-}
-.cart-nav-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-}
+@media (max-width: 380px) {
 
-.site-brand {
-  display: flex;
-  align-items: center;
-}
+  .site-navigation {
+    gap: 13px 16px;
+  }
 
-.site-logo {
-  display: block;
-  width: 120px;
-  height: 85px;
-  object-fit: contain;
-}
-
-.cart-nav-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  border: none;
-  background: transparent;
-  cursor: pointer;
-  font-family: inherit;
-  font-size: inherit;
-  letter-spacing: inherit;
-  color: inherit;
-}
-
-.cart-count {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 20px;
-  height: 20px;
-  padding: 0 5px;
-  border-radius: 50%;
-  background: #b58a43;
-  color: white;
-  font-size: 10px;
-}
-
-.cart-nav-link:hover {
-  color: #b58a43;
-}
-
-@media (max-width: 600px) {
-  .site-logo {
-    width: 90px;
-    height: 65px;
+  .site-navigation a,
+  .site-navigation .cart-nav-link {
+    font-size: 10px;
+    letter-spacing: 1px;
   }
 }
