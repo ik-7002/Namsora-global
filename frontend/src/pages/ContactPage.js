@@ -2,7 +2,7 @@
 import React, { useState } from "react";
 import "./ContactPage.css";
 
-const CONTACT_EMAIL = "namsoraglobal@gmail.com";
+const WHATSAPP_NUMBER = "919667442237";
 
 function ContactPage() {
   const [inquiryType, setInquiryType] = useState("General Inquiry");
@@ -32,27 +32,8 @@ function ContactPage() {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-
-    const emailSubject = encodeURIComponent(
-      `${inquiryType}: ${formData.subject || "New Inquiry"}`
-    );
-
-    const emailBody = encodeURIComponent(
-      `Inquiry Type: ${inquiryType}
-
-Name: ${formData.name}
-Company: ${formData.company}
-Email: ${formData.email}
-Phone: ${formData.phone}
-
-Subject: ${formData.subject}
-
-Message:
-${formData.message}`
-    );
-
-    window.location.href =
-      `mailto:${CONTACT_EMAIL}?subject=${emailSubject}&body=${emailBody}`;
+    const message = `NAMSORA GLOBAL ENQUIRY\n\nInquiry Type: ${inquiryType}\nName: ${formData.name}\nCompany: ${formData.company || "Not provided"}\nEmail: ${formData.email}\nPhone: ${formData.phone}\nSubject: ${formData.subject || "Not provided"}\n\nMessage:\n${formData.message}`;
+    window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`, "_blank", "noopener,noreferrer");
   };
 
   return (
@@ -245,7 +226,7 @@ ${formData.message}`
             </p>
 
             <button type="submit" className="submit-button">
-              SUBMIT INQUIRY <span>→</span>
+              SEND INQUIRY ON WHATSAPP <span>→</span>
             </button>
 
           </form>
@@ -272,9 +253,8 @@ ${formData.message}`
 
           <div className="detail-item">
             <span>EMAIL</span>
-            <a href={`mailto:${CONTACT_EMAIL}`}>
-              {CONTACT_EMAIL}
-            </a>
+            <a href="mailto:namsoraglobal@gmail.com">namsoraglobal@gmail.com</a>
+            <a href="https://wa.me/919667442237" target="_blank" rel="noopener noreferrer">Chat with us on WhatsApp ↗</a>
           </div>
 
           <div className="detail-item">

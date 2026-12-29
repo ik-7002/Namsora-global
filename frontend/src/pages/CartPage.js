@@ -30,34 +30,12 @@ function CartPage() {
   const createQuote = () => {
     if (!cartItems.length) return;
 
-    const productDetails = cartItems
-      .map(
-        (item, index) =>
-          `${index + 1}. ${item.name}${item.selectedVariant ? ` — ${item.selectedVariant}` : ""}\nQuantity: ${item.quantity}\nUnit price: ${item.salePrice != null ? `₹${item.salePrice}` : "Price on request"}\nBrand: ${item.brand || "Namsora Global"}`
-      )
-      .join("\n\n");
+    const productDetails = cartItems.map((item, index) =>
+      `${index + 1}. ${item.name}${item.selectedVariant ? ` — ${item.selectedVariant}` : ""}\nQuantity: ${item.quantity}\nUnit price: ${item.salePrice != null ? `₹${item.salePrice}` : "Price on request"}`
+    ).join("\n\n");
 
-    const subject = encodeURIComponent(
-      "Product Quotation Request - Namsora Global"
-    );
-
-    const body = encodeURIComponent(
-      `Hello Namsora Global Team,
-
-I would like to request a quotation for the following products:
-
-${productDetails}
-
-Total product types: ${totalProducts}
-Total units: ${totalQuantity}
-
-Please share the prices, availability and delivery details.
-
-Thank you.`
-    );
-
-    window.location.href =
-      `mailto:namsoraglobal@gmail.com?subject=${subject}&body=${body}`;
+    const message = `Hello Namsora Global Team,\n\nI would like to request a quotation for these products:\n\n${productDetails}\n\nTotal product types: ${totalProducts}\nTotal units: ${totalQuantity}\n\nPlease confirm availability, final pricing and delivery charges.\n\nI understand that this website does not process online payments and that the order will be confirmed after quotation.`;
+    window.open(`https://wa.me/919667442237?text=${encodeURIComponent(message)}`, "_blank", "noopener,noreferrer");
   };
 
   return (
@@ -244,10 +222,9 @@ Thank you.`
               <strong>Quotation information</strong>
 
               <p>
-                Product pricing and availability will be
-                confirmed by our sales team after receiving
-                your enquiry.
+                Product pricing and availability will be confirmed by our sales team after receiving your enquiry.
               </p>
+              <p className="cart-payment-notice">We do not process online payments. Orders are confirmed after quotation.</p>
 
             </div>
 
@@ -256,12 +233,11 @@ Thank you.`
               className="cart-checkout-button"
               onClick={createQuote}
             >
-              REQUEST A QUOTATION ↗
+              REQUEST QUOTATION ON WHATSAPP ↗
             </button>
 
             <p className="cart-secure-note">
-              Your selection will be included in your
-              quotation request.
+              Your selected products and quantities will be sent directly to our WhatsApp business number.
             </p>
 
           </aside>

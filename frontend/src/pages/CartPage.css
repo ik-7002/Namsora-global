@@ -649,3 +649,6 @@
 .cart-line-price del { color:#92908b; font-size:13px; }
 .cart-line-price strong { color:#172b45; font-size:16px; }
 .cart-line-price small { color:#85817a; font-size:11px; }
+
+
+.cart-payment-notice{margin-top:12px;padding:12px 14px;background:#f5f7fa;border-left:3px solid #173454;color:#263b52;font-size:12px;line-height:1.7}.cart-secure-note{line-height:1.7}

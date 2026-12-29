@@ -344,3 +344,7 @@
   text-decoration: none;
 }
 .home-shop-link:hover { color: #98765e; }
+
+
+/* Product assurance notice */
+.sealed-pack-notice{display:flex;align-items:flex-start;gap:13px;margin:0 0 24px;padding:16px 18px;background:#faf8f4;border:1px solid #e9e1d8;border-left:3px solid #b08a68}.sealed-pack-notice p{margin:0;color:#62574e;font-size:13px;line-height:1.7}.sealed-pack-icon{display:inline-flex;align-items:center;justify-content:center;flex:0 0 22px;width:22px;height:22px;border-radius:50%;background:#e9eee8;color:#405c43;font-size:13px;font-weight:700}

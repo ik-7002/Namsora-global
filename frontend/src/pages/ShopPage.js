@@ -193,6 +193,11 @@ function ShopPage() {
             <span>{filteredProducts.length} PRODUCTS</span>
           </div>
 
+          <div className="sealed-pack-notice" role="note">
+            <span className="sealed-pack-icon">✓</span>
+            <p>All products are supplied in the manufacturers' original sealed packs, with the manufacturers' own labels.</p>
+          </div>
+
           <div className="toolbar">
             <label className="search-field">
               <span aria-hidden="true">⌕</span>
