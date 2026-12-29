@@ -17,6 +17,7 @@ import AboutPage from "./pages/AboutPage";
 import ContactPage from "./pages/ContactPage";
 import CartPage from "./pages/CartPage";
 import PolicyPage from "./pages/PolicyPage";
+import ProductDetailPage from "./pages/ProductDetailPage";
 
 import { CartProvider } from "./context/CartContext";
 
@@ -41,6 +42,8 @@ function App() {
               <Route path="/shop" element={<ShopPage />} />
 
               <Route path="/products" element={<ShopPage />} />
+
+              <Route path="/products/:productId" element={<ProductDetailPage />} />
 
               <Route path="/cart" element={<CartPage />} />
 
