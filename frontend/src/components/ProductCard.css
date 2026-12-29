@@ -92,3 +92,13 @@
 .variant-field { display:flex; flex-direction:column; gap:7px; margin:15px 0 8px; color:#4d4a45; font-size:11px; font-weight:600; letter-spacing:.45px; }
 .variant-field select { width:100%; min-height:42px; padding:10px 35px 10px 12px; border:1px solid #d9d2c8; border-radius:2px; background:#fff; color:#252525; font:inherit; font-size:13px; letter-spacing:0; cursor:pointer; }
 .variant-field select:focus { outline:2px solid #b58a43; outline-offset:2px; }
+
+
+/* Product detail navigation */
+.product-image-link { display:block; }
+.product-image-link img { transition:transform .35s ease; }
+.product-image-link:hover img { transform:scale(1.025); }
+.product-title-link { color:inherit; text-decoration:none; }
+.product-title-link:hover { color:#9b7055; }
+.product-details-link { display:inline-block; margin:7px 0 4px; padding-bottom:5px; border-bottom:1px solid #c7b8a5; color:#6e5c4c; font-size:9px; font-weight:600; letter-spacing:1px; text-decoration:none; }
+.product-details-link:hover { color:#a78346; border-color:#a78346; }

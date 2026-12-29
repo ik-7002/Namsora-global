@@ -124,18 +124,21 @@ function ProductCard({ product }) {
     <article className="product-card">
 
       {/* Product Image */}
-      <div className="product-image">
+      <Link
+        className="product-image product-image-link"
+        to={`/products/${product.id}${selectedVariant ? `?variant=${encodeURIComponent(selectedVariant.label)}` : ""}`}
+        aria-label={`View details for ${product.name}`}
+      >
         <img
           src={imagePath}
           alt={product.name || "Product"}
           loading="lazy"
           onError={(event) => {
             event.currentTarget.onerror = null;
-            event.currentTarget.src =
-              "/images/product-placeholder.png";
+            event.currentTarget.src = "/images/product-placeholder.png";
           }}
         />
-      </div>
+      </Link>
 
       <div className="product-info">
 
@@ -146,7 +149,11 @@ function ProductCard({ product }) {
         </p>
 
         {/* Product Name */}
-        <h3>{product.name}</h3>
+        <h3>
+          <Link className="product-title-link" to={`/products/${product.id}${selectedVariant ? `?variant=${encodeURIComponent(selectedVariant.label)}` : ""}`}>
+            {product.name}
+          </Link>
+        </h3>
 
         {/* Description */}
         {product.description && (
@@ -154,6 +161,13 @@ function ProductCard({ product }) {
             {product.description}
           </p>
         )}
+
+        <Link
+          className="product-details-link"
+          to={`/products/${product.id}${selectedVariant ? `?variant=${encodeURIComponent(selectedVariant.label)}` : ""}`}
+        >
+          VIEW PRODUCT DETAILS ↗
+        </Link>
 
         {/* Variant Selector */}
         {variants.length > 0 && (

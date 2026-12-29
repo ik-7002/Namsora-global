@@ -37,7 +37,7 @@ function Footer() {
           <a href="mailto:namsoraglobal@gmail.com">namsoraglobal@gmail.com</a>
           <a href="tel:+919667442237">+91 9667442237</a>
           <a href="https://wa.me/919667442237" target="_blank" rel="noopener noreferrer">CHAT ON WHATSAPP ↗</a>
-          <p className="footer-address">787/88, Floor Ground,<br />Rishi Nagar, Shakur Basti,<br />Delhi - 110034</p>
+          <p className="footer-address">House No. 787/88, Ground Floor,<br />Rishi Nagar, Shakur Basti,<br />Delhi - 110034</p>
           <a href="https://maps.google.com/?q=28.685520,77.128723" target="_blank" rel="noopener noreferrer">VIEW ON GOOGLE MAPS ↗</a>
         </div>
       </div>
