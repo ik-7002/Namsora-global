@@ -14,7 +14,6 @@ function Header() {
       </div>
 
       <header className="site-header">
-
         <Link
           to="/"
           className="site-brand"
@@ -38,11 +37,12 @@ function Header() {
           <NavLink to="/contact">CONTACT</NavLink>
 
           <button
+            type="button"
             className="cart-nav-link"
             onClick={openCart}
             aria-label={`Open shopping cart, ${totalQuantity} items`}
           >
-            CART
+            <span>CART</span>
             <span className="cart-count">
               {totalQuantity}
             </span>
