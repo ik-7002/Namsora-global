@@ -213,6 +213,11 @@ const products = [
         "label": "Blueberry · 750 ml",
         "regularPrice": 325,
         "salePrice": 295
+      },
+      {
+        "label": "Pineapple · 750 ml",
+        "regularPrice": 225,
+        "salePrice": 200
       }
     ]
   },
