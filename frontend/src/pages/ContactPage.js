@@ -17,14 +17,15 @@ function ContactPage() {
   });
 
   const handleChange = (e) => {
-    setFormData({
-      ...formData,
+    setFormData((previous) => ({
+      ...previous,
       [e.target.name]: e.target.value,
-    });
+    }));
   };
 
   const selectInquiry = (type) => {
     setInquiryType(type);
+
     document.getElementById("inquiry-form")?.scrollIntoView({
       behavior: "smooth",
     });
@@ -32,8 +33,24 @@ function ContactPage() {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    const message = `NAMSORA GLOBAL ENQUIRY\n\nInquiry Type: ${inquiryType}\nName: ${formData.name}\nCompany: ${formData.company || "Not provided"}\nEmail: ${formData.email}\nPhone: ${formData.phone}\nSubject: ${formData.subject || "Not provided"}\n\nMessage:\n${formData.message}`;
-    window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`, "_blank", "noopener,noreferrer");
+
+    const message = `NAMSORA GLOBAL ENQUIRY
+
+Inquiry Type: ${inquiryType}
+Name: ${formData.name}
+Company: ${formData.company || "Not provided"}
+Email: ${formData.email}
+Phone: ${formData.phone}
+Subject: ${formData.subject || "Not provided"}
+
+Message:
+${formData.message}`;
+
+    window.open(
+      `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`,
+      "_blank",
+      "noopener,noreferrer"
+    );
   };
 
   return (
@@ -51,8 +68,11 @@ function ContactPage() {
 
       <main id="contact">
 
+        {/* INTRODUCTION */}
+
         <section className="contact-intro">
           <p className="eyebrow">WE ARE HERE TO HELP</p>
+
           <h1>CONTACT</h1>
 
           <p className="intro-text">
@@ -66,10 +86,15 @@ function ContactPage() {
           </p>
         </section>
 
+
+        {/* INQUIRY OPTIONS */}
+
         <section className="inquiry-options">
 
           <div className="inquiry-card">
+
             <p className="eyebrow">BUSINESS ENQUIRIES</p>
+
             <h2>WHOLESALE</h2>
 
             <p>
@@ -91,10 +116,14 @@ function ContactPage() {
             >
               GO TO WHOLESALE FORM <span>→</span>
             </button>
+
           </div>
 
+
           <div className="inquiry-card">
+
             <p className="eyebrow">CUSTOMER SUPPORT</p>
+
             <h2>OTHER INQUIRIES</h2>
 
             <p>
@@ -115,13 +144,18 @@ function ContactPage() {
             >
               GO TO CONTACT FORM <span>→</span>
             </button>
+
           </div>
 
         </section>
 
+
+        {/* CONTACT FORM */}
+
         <section className="form-section" id="inquiry-form">
 
           <p className="eyebrow">GET IN TOUCH</p>
+
           <h2>Send Us An Inquiry</h2>
 
           <p className="form-description">
@@ -132,6 +166,7 @@ function ContactPage() {
           <form onSubmit={handleSubmit}>
 
             <div className="form-group">
+
               <label>Inquiry Type *</label>
 
               <select
@@ -143,13 +178,20 @@ function ContactPage() {
                 <option value="Wholesale Inquiry">Wholesale Inquiry</option>
                 <option value="Product Inquiry">Product Inquiry</option>
                 <option value="Order Inquiry">Order Inquiry</option>
-                <option value="Business Partnership">Business Partnership</option>
+                <option value="Business Partnership">
+                  Business Partnership
+                </option>
               </select>
+
             </div>
 
+
             <div className="form-row">
+
               <div className="form-group">
+
                 <label>Full Name *</label>
+
                 <input
                   type="text"
                   name="name"
@@ -158,10 +200,14 @@ function ContactPage() {
                   onChange={handleChange}
                   required
                 />
+
               </div>
 
+
               <div className="form-group">
+
                 <label>Company Name</label>
+
                 <input
                   type="text"
                   name="company"
@@ -169,12 +215,18 @@ function ContactPage() {
                   value={formData.company}
                   onChange={handleChange}
                 />
+
               </div>
+
             </div>
 
+
             <div className="form-row">
+
               <div className="form-group">
+
                 <label>Email Address *</label>
+
                 <input
                   type="email"
                   name="email"
@@ -183,10 +235,14 @@ function ContactPage() {
                   onChange={handleChange}
                   required
                 />
+
               </div>
 
+
               <div className="form-group">
+
                 <label>Phone Number *</label>
+
                 <input
                   type="tel"
                   name="phone"
@@ -195,11 +251,16 @@ function ContactPage() {
                   onChange={handleChange}
                   required
                 />
+
               </div>
+
             </div>
 
+
             <div className="form-group">
+
               <label>Subject</label>
+
               <input
                 type="text"
                 name="subject"
@@ -207,10 +268,14 @@ function ContactPage() {
                 value={formData.subject}
                 onChange={handleChange}
               />
+
             </div>
 
+
             <div className="form-group">
+
               <label>Your Message *</label>
+
               <textarea
                 name="message"
                 rows="6"
@@ -219,23 +284,34 @@ function ContactPage() {
                 onChange={handleChange}
                 required
               />
+
             </div>
+
 
             <p className="required-note">
               * Indicates a required field.
             </p>
+
 
             <button type="submit" className="submit-button">
               SEND INQUIRY ON WHATSAPP <span>→</span>
             </button>
 
           </form>
+
         </section>
+
+
+        {/* CONTACT DETAILS */}
 
         <section className="contact-details">
 
+          {/* INTRODUCTION */}
+
           <div className="contact-details-intro">
+
             <p className="eyebrow">GET IN TOUCH</p>
+
             <h2>Let's Connect.</h2>
 
             <p>
@@ -249,62 +325,76 @@ function ContactPage() {
             >
               Make a business inquiry →
             </button>
+
           </div>
 
-         {/* EMAIL SECTION */}
-<div className="contact-detail">
-  <h3>EMAIL</h3>
 
-  <a href="mailto:namsoraglobal@gmail.com">
-    namsoraglobal@gmail.com
-  </a>
-</div>
+          {/* EMAIL */}
+
+          <div className="contact-detail">
+
+            <h3>EMAIL</h3>
+
+            <a href="mailto:namsoraglobal@gmail.com">
+              namsoraglobal@gmail.com
+            </a>
+
+          </div>
 
 
-{/* PHONE SECTION */}
-<div className="contact-detail">
-  <h3>PHONE</h3>
+          {/* PHONE */}
 
-  <p>
-    <strong>Vinit Kumar Manchanda</strong>
-  </p>
+          <div className="contact-detail">
 
-  <a href="tel:+919667442237">
-    +91 9667442237
-  </a>
+            <h3>PHONE</h3>
 
-  <a
-    href="https://wa.me/919667442237"
-    target="_blank"
-    rel="noopener noreferrer"
-    className="whatsapp-contact-link"
-  >
-    Chat with us on WhatsApp ↗
-  </a>
-</div>
+            <p className="contact-person">
+              Vinit Kumar Manchanda
+            </p>
 
-          <div className="detail-item address-detail">
-            <span>ADDRESS</span>
+            <a href="tel:+919667442237">
+              +91 9667442237
+            </a>
 
-            <p>
+            <a
+              href="https://wa.me/919667442237"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="contact-action-link"
+            >
+              Chat with us on WhatsApp ↗
+            </a>
+
+          </div>
+
+
+          {/* ADDRESS */}
+
+          <div className="contact-detail">
+
+            <h3>ADDRESS</h3>
+
+            <p className="contact-address">
               787/88, Floor Ground,<br />
               Rishi Nagar, Shakur Basti,<br />
               Delhi - 110034
             </p>
 
             <a
-              className="detail-map-link"
+              className="contact-action-link"
               href="https://maps.google.com/?q=28.685520,77.128723"
               target="_blank"
               rel="noopener noreferrer"
             >
               VIEW ON GOOGLE MAPS ↗
             </a>
+
           </div>
 
         </section>
 
       </main>
+
     </div>
   );
 }
