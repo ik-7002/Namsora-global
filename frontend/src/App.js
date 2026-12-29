@@ -27,6 +27,7 @@ import "./App.css";
 function App() {
   return (
     <BrowserRouter>
+    <ScrollToTop />
       <CartProvider>
 
         <div className="app-container">
@@ -37,7 +38,7 @@ function App() {
 
           <main className="main-content">
             <Routes>
-
+            
               <Route path="/" element={<HomePage />} />
 
               <Route path="/shop" element={<ShopPage />} />
