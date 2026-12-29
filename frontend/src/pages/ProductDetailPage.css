@@ -1,0 +1,41 @@
+.product-detail-page { max-width: 1320px; margin: 0 auto; padding: 28px 5% 90px; color: #29231e; }
+.product-detail-breadcrumb { display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin: 8px 0 30px; color:#82796f; font-size:11px; letter-spacing:.4px; }
+.product-detail-breadcrumb a { color:#6f6257; text-decoration:none; }
+.product-detail-breadcrumb a:hover { color:#a78346; }
+.product-detail-layout { display:grid; grid-template-columns:minmax(0,1.05fr) minmax(320px,.95fr); gap:clamp(30px,6vw,90px); align-items:start; }
+.product-detail-gallery { background:#f4f1ec; border:1px solid #eee9e2; }
+.product-detail-gallery img { display:block; width:100%; aspect-ratio:1/1; object-fit:contain; }
+.detail-pack-note { margin:0; padding:12px 16px; background:#faf9f6; color:#777067; font-size:10px; letter-spacing:1px; text-align:center; text-transform:uppercase; }
+.product-detail-summary { padding:12px 0; }
+.product-detail-eyebrow { margin:0 0 14px; color:#9b8068; font-size:10px; letter-spacing:2px; text-transform:uppercase; }
+.product-detail-summary h1 { margin:0 0 18px; color:#29231e; font-family:Georgia,serif; font-size:clamp(30px,3.5vw,46px); font-weight:400; line-height:1.18; }
+.product-detail-intro { margin:0 0 24px; color:#77716a; font-size:15px; line-height:1.8; }
+.detail-variant-field { display:flex; flex-direction:column; gap:9px; margin:22px 0; color:#4c463f; font-size:12px; font-weight:600; letter-spacing:.5px; }
+.detail-variant-field select { width:100%; min-height:54px; padding:12px 16px; border:1px solid #d8d1c7; border-radius:2px; background:#fff; color:#28231e; font:inherit; font-size:15px; }
+.detail-price { display:flex; flex-wrap:wrap; align-items:baseline; gap:12px; margin:24px 0 8px; }
+.detail-price strong { color:#10294c; font-size:30px; font-weight:700; }
+.detail-regular-price { color:#8b8985; font-size:16px; text-decoration:line-through; }
+.detail-save { padding:5px 9px; border-radius:2px; background:#edf3ec; color:#426449; font-size:11px; font-weight:700; }
+.detail-stock { margin:12px 0 22px; color:#8a837a; font-size:12px; letter-spacing:.7px; }
+.detail-add-button { width:100%; min-height:62px; padding:16px; border:1px solid #10294c; background:#10294c; color:#fff; font-size:13px; letter-spacing:2px; cursor:pointer; transition:background .2s ease; }
+.detail-add-button:hover { border-color:#a78346; background:#a78346; }
+.detail-quantity-control { display:flex; align-items:center; justify-content:space-between; min-height:58px; margin:18px 0; border:1px solid #d8cbb8; }
+.detail-quantity-control button { width:65px; height:56px; border:0; background:transparent; color:#10294c; font-size:25px; cursor:pointer; }
+.detail-quantity-control button:disabled { opacity:.35; cursor:not-allowed; }
+.detail-quantity-control span { font-size:16px; font-weight:600; }
+.detail-limit { color:#a16d35; font-size:12px; }
+.detail-quotation-note { margin:15px 0; color:#77716a; font-size:12px; line-height:1.6; }
+.detail-enquiry-link { display:inline-block; margin-top:6px; padding-bottom:7px; border-bottom:1px solid #b9a58f; color:#51463c; font-size:11px; letter-spacing:1.1px; text-decoration:none; }
+.product-description-sections { margin-top:85px; padding:55px 0; border-top:1px solid #e9e3da; border-bottom:1px solid #e9e3da; }
+.detail-section-heading { margin-bottom:30px; }
+.detail-section-heading h2 { margin:0; color:#29231e; font-family:Georgia,serif; font-size:clamp(28px,3vw,38px); font-weight:400; }
+.detail-info-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:35px; }
+.detail-info-grid article { padding:24px; background:#faf9f6; border:1px solid #eee9e2; }
+.detail-info-grid h3 { margin:0 0 16px; color:#10294c; font-size:14px; letter-spacing:.5px; }
+.detail-info-grid ul { margin:0; padding-left:18px; color:#716b63; font-size:13px; line-height:1.9; }
+.detail-info-grid li+li { margin-top:7px; }
+.detail-manufacturer-note { max-width:900px; margin:28px 0 0; color:#888078; font-size:11px; line-height:1.8; }
+.detail-related-products { margin-top:75px; }
+.detail-related-products .product-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:22px; }
+@media(max-width:760px) { .product-detail-page { padding:20px 4% 60px; } .product-detail-layout { grid-template-columns:1fr; gap:24px; } .product-detail-summary { padding:0 2px; } .product-description-sections { margin-top:55px; padding:38px 0; } .detail-info-grid { grid-template-columns:1fr; gap:14px; } .detail-related-products .product-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; } }
+@media(max-width:440px) { .detail-related-products .product-grid { grid-template-columns:1fr; } }

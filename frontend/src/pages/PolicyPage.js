@@ -13,7 +13,7 @@ const policies = {
       ["Data security and retention", "We use reasonable administrative and technical measures to protect information. No internet transmission or storage system can be guaranteed completely secure. We retain information only as long as reasonably needed for enquiries, business records, legal obligations or dispute handling."],
       ["Your choices and requests", "You may contact us to request access to, correction of, or deletion of personal information you have provided, subject to applicable legal and record-keeping requirements. You may also ask us not to send promotional communications."],
       ["Third-party websites and updates", "Links to third-party websites are provided for convenience. Their privacy practices are governed by their own policies. We may update this policy from time to time; the latest version will be published on this page."],
-      ["Contact", "For privacy-related questions, contact namsoraglobal@gmail.com or call +91 9667442237. Business address: 787/88, Floor Ground, Rishi Nagar, Shakur Basti, Delhi - 110034."]
+      ["Contact", "For privacy-related questions, contact namsoraglobal@gmail.com or call +91 9667442237. Business address: House No. 787/88, Ground Floor, Rishi Nagar, Shakur Basti, Delhi - 110034."]
     ]
   },
   "/refund-policy": {
@@ -49,7 +49,7 @@ const policies = {
       ["Intellectual property", "Website text, branding, logos, graphics and original design elements belong to Namsora Global or their respective rights holders. Manufacturer names and trademarks belong to their respective owners. You may not reproduce or commercially use website content without permission."],
       ["Third-party services and liability", "The website may link to third-party services such as maps, messaging platforms or courier tracking. Their services are governed by their own terms. To the extent permitted by law, Namsora Global is not responsible for interruptions or delays caused by third-party services or events beyond our reasonable control. Nothing in these terms excludes rights or remedies that cannot legally be excluded."],
       ["Changes and governing law", "We may update these terms by publishing a revised version on this page. These terms are governed by the laws of India. Subject to applicable law, courts having jurisdiction in Delhi, India will hear disputes."],
-      ["Contact", "For questions about these terms, contact namsoraglobal@gmail.com or +91 9667442237. Address: 787/88, Floor Ground, Rishi Nagar, Shakur Basti, Delhi - 110034."]
+      ["Contact", "For questions about these terms, contact namsoraglobal@gmail.com or +91 9667442237. Address: House No. 787/88, Ground Floor, Rishi Nagar, Shakur Basti, Delhi - 110034."]
     ]
   }
 };

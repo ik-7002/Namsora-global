@@ -375,7 +375,7 @@ ${formData.message}`;
             <h3>ADDRESS</h3>
 
             <p className="contact-address">
-              787/88, Floor Ground,<br />
+              House No. 787/88, Ground Floor,<br />
               Rishi Nagar, Shakur Basti,<br />
               Delhi - 110034
             </p>
