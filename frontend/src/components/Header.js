@@ -10,7 +10,7 @@ function Header() {
   return (
     <>
       <div className="announcement">
-        QUALITY CHOCOLATES · BAKING INGREDIENTS · WHOLESALE SUPPLIES
+        CHOCOLATE & BAKING INGREDIENTS FROM TRUSTED BRANDS · WHOLESALE SUPPLIES
       </div>
 
       <header className="site-header">
