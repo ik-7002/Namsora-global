@@ -251,18 +251,37 @@ function ContactPage() {
             </button>
           </div>
 
-          <div className="detail-item">
-            <span>EMAIL</span>
-            <a href="mailto:namsoraglobal@gmail.com">namsoraglobal@gmail.com</a>
-            <a href="https://wa.me/919667442237" target="_blank" rel="noopener noreferrer">Chat with us on WhatsApp ↗</a>
-          </div>
+         {/* EMAIL SECTION */}
+<div className="contact-detail">
+  <h3>EMAIL</h3>
 
-          <div className="detail-item">
-            <span>PHONE</span>
-            <a href="tel:+919667442237">
-              +91 9667442237
-            </a>
-          </div>
+  <a href="mailto:namsoraglobal@gmail.com">
+    namsoraglobal@gmail.com
+  </a>
+</div>
+
+
+{/* PHONE SECTION */}
+<div className="contact-detail">
+  <h3>PHONE</h3>
+
+  <p>
+    <strong>Vinit Kumar Manchanda</strong>
+  </p>
+
+  <a href="tel:+919667442237">
+    +91 9667442237
+  </a>
+
+  <a
+    href="https://wa.me/919667442237"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="whatsapp-contact-link"
+  >
+    Chat with us on WhatsApp ↗
+  </a>
+</div>
 
           <div className="detail-item address-detail">
             <span>ADDRESS</span>
