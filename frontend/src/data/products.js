@@ -223,7 +223,7 @@ const products = [
   },
   {
     "id": "fruit-raspberry",
-    "name": "Mala's Raspberry Fruit Filling",
+    "name": "Mala's Raspberry Fruit Filling — 1 kg",
     "category": "Fruit Filling",
     "subcategory": "Mala's Fruit Filling",
     "brand": "Mala's",
@@ -235,7 +235,7 @@ const products = [
   },
   {
     "id": "fruit-cherry",
-    "name": "Mala's Cherry Fruit Filling",
+    "name": "Mala's Cherry Fruit Filling — 1 kg",
     "category": "Fruit Filling",
     "subcategory": "Mala's Fruit Filling",
     "brand": "Mala's",
@@ -247,7 +247,7 @@ const products = [
   },
   {
     "id": "fruit-mango",
-    "name": "Mala's Mango Fruit Filling",
+    "name": "Mala's Mango Fruit Filling — 1 kg",
     "category": "Fruit Filling",
     "subcategory": "Mala's Fruit Filling",
     "brand": "Mala's",
@@ -259,7 +259,7 @@ const products = [
   },
   {
     "id": "fruit-strawberry",
-    "name": "Mala's Strawberry Fruit Filling",
+    "name": "Mala's Strawberry Fruit Filling — 1 kg",
     "category": "Fruit Filling",
     "subcategory": "Mala's Fruit Filling",
     "brand": "Mala's",
@@ -271,7 +271,7 @@ const products = [
   },
   {
     "id": "fruit-blueberry",
-    "name": "Mala's Blueberry Fruit Filling",
+    "name": "Mala's Blueberry Fruit Filling — 1 kg",
     "category": "Fruit Filling",
     "subcategory": "Mala's Fruit Filling",
     "brand": "Mala's",
@@ -283,7 +283,7 @@ const products = [
   },
   {
     "id": "fruit-orange",
-    "name": "Mala's Orange Fruit Filling",
+    "name": "Mala's Orange Fruit Filling — 1 kg",
     "category": "Fruit Filling",
     "subcategory": "Mala's Fruit Filling",
     "brand": "Mala's",
